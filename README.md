@@ -12,7 +12,9 @@ Add to your MCP client config:
 { "mcpServers": { "lanova": { "url": "https://lanovacrypto.com/mcp" } } }
 ```
 
-That is the whole install. tools/list returns 7 read-only tools: hot_coins, check_coin, analyzer_scoreboard, scan_summary, check_token, safety_report, route_check.
+That is the whole install. tools/list returns 8 read-only tools: hot_coins, check_coin, analyzer_scoreboard, scan_summary, check_token, safety_report, batch_check, route_check.
+
+Listed on Glama: [Lanova Crypto Analyzer](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova).
 
 ## Example
 
