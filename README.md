@@ -83,6 +83,16 @@ Then ask: *"Use LanovaCrypto scan_summary — how many of the 400 passed, and ho
 
 Full answer-first reference, honest comparison vs GoPlus / TokenSniffer / RugCheck / Honeypot.is, FAQ, and agent prompts: [docs/answers.md](docs/answers.md). Machine-readable index: https://lanovacrypto.com/llms.txt?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_llms_txt
 
+## Token safety: honeypot checker, rug-pull checker & contract checker
+
+Searching for a **honeypot checker**, **rug-pull checker**, **contract checker**, or **token-safety API**? LanovaCrypto is a crypto-safety check you (or your AI agent) run by contract/mint address — not by ticker, because tickers collide.
+
+- **Honeypot / sellability check** — [lanovacrypto.com/honeypot-checker](https://lanovacrypto.com/honeypot-checker/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_honeypot_section) and the `check_token` MCP tool: can this token actually be sold, and what do the named checks say?
+- **Rug-pull / contract checker** — paste a Solana or EVM contract at [lanovacrypto.com/check](https://lanovacrypto.com/check/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_check_section); each of the 14 named checks reads **PASS**, **FLAG**, or **NOT CHECKED** with per-check evidence via `safety_report`.
+- **Token-safety API / MCP** — the same verdicts over keyless REST (240 credits/day, free key 1,000/day) and the 8-tool read-only MCP server at `https://lanovacrypto.com/mcp` for AI agents. Docs: [lanovacrypto.com/developers](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_developers_section)
+
+Honesty, unchanged: **PASS is not safe and not a buy signal.** FLAG/VETOED is not proof of a rug pull, and NOT CHECKED / NO VERDICT YET means missing data — never a pass. No checker can guarantee a token is safe; use LanovaCrypto as one named-checks layer alongside your own research. Research data only, not financial advice.
+
 ## Tools (8, all read-only)
 
 | Tool | What it does |
