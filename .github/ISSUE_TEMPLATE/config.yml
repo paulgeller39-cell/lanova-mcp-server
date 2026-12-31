@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: LanovaCrypto developers docs
+    url: https://lanovacrypto.com/developers/
+    about: MCP endpoint, 8 read-only tools, quotas (240/day keyless, 1,000/day free key), and API pricing (monthly only).
+  - name: LanovaCrypto scanner
+    url: https://lanovacrypto.com/scanner/
+    about: Live Scanner400 PASS / VETOED / NO VERDICT YET verdicts.

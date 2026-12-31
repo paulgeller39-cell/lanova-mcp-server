@@ -1,0 +1,19 @@
+name: Feature request
+description: Suggest a tool, check, or docs improvement
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / use case
+      description: What decision would this help an agent or developer make?
+    validations: {required: true}
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+    validations: {required: true}
+  - type: markdown
+    attributes:
+      value: "Note: LanovaCrypto is read-only (no custody/trading), and missing data is never presented as a pass. Proposals must preserve those labels."

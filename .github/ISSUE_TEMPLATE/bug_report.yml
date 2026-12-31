@@ -1,0 +1,34 @@
+name: Bug report
+description: MCP/API returned something wrong, stale, or broken
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "PASS is not safe / not a buy signal. NO VERDICT YET / NOT CHECKED = missing data, never a pass. VETOED is not proof of a rug pull. Include UTC timestamps — verdicts refresh."
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Surface
+      options: ["MCP tool", "REST API", "README / install docs", "Registry / directory listing", "Other"]
+    validations: {required: true}
+  - type: input
+    id: tool
+    attributes:
+      label: Tool or endpoint
+      placeholder: "e.g. check_token, or GET /api/v1/..."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened vs what you expected
+    validations: {required: true}
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence (coin/token, chain + contract, verdict + named reasons, UTC timestamp)
+    validations: {required: true}
+  - type: textarea
+    id: client
+    attributes:
+      label: Client / environment
+      placeholder: "MCP client + version, config used (no API keys or secrets)"
