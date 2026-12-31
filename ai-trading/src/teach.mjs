@@ -8,7 +8,8 @@ export const PATHS = {
     ["what-is-crypto","What is crypto"],["wallets-and-self-custody","Wallets and self-custody"],
     ["how-to-use-a-crypto-scanner","How to use a crypto scanner"],
     ["how-our-scanners-grade-coins","How Lanova scanners grade coins (PASS/VETOED/NO VERDICT)"],
-    ["how-to-read-a-safety-report","How to read a safety report"]] },
+    ["how-to-read-a-safety-report","How to read a safety report"],
+    ["the-new-coin-workflow","When is a new coin actually a good buy? (new-coin workflow)"]] },
   "stay-safe": { title: "Stay Safe — rugs, honeypots, red flags", lessons: [
     ["how-to-spot-a-rug-pull","How to spot a rug pull (14 checks)"],
     ["honeypots-and-unsellable-tokens","Honeypots and unsellable tokens"],

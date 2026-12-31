@@ -134,3 +134,18 @@ test("teach mode finds Lanova lessons and next step", () => {
   assert.ok(Object.keys(PATHS).length >= 5);
   assert.match(teachPlan("quantum basket weaving").lesson.note, /never invent/);
 });
+
+import { newCoinReadiness, NEW_COIN_LESSON } from "../src/new-coin.mjs";
+test("new coin: vetoed/vertical/unlocked is BLOCKED, all-green is reviewable small only", () => {
+  const bad = newCoinReadiness({ check:{ verdict:"VETOED", checks:[] }, market:{}, ageHours:0.3 });
+  assert.equal(bad.status, "BLOCKED");
+  const good = newCoinReadiness({
+    check:{ verdict:"PASS", checks:[
+      {name:"honeypot_sellability",status:"PASS"},{name:"holder_concentration_top10",status:"PASS"},
+      {name:"liquidity_lock_or_burn",status:"PASS"},{name:"mint_authority",status:"PASS"},
+      {name:"freeze_authority",status:"PASS"}]},
+    market:{ liquidityUsd:250000, top10Pct:15, change24hPct:40, volume24hUsd:180000 }, ageHours:30 });
+  assert.equal(good.status, "REVIEWABLE_SMALL_SIZE_ONLY");
+  assert.match(good.headline, /not a guarantee/);
+  assert.ok(NEW_COIN_LESSON.gates.length >= 9);
+});

@@ -78,6 +78,16 @@ a live Lanova example with timestamp, the trap to avoid, one check question,
 then the next lesson. Beginner/trader/builder levels. No matched guide =
 it says so and starts you at Learn — it never invents a lesson.
 
+## When is a new coin actually a good buy?
+
+Taught + checked by `src/new-coin.mjs`: most new coins are not good buys
+(Scanner400 typically vetoes ~8 in 10). Reviewable only when every gate is
+green together — PASS with core checks checked, survived 1h+ (ideally 24h),
+liquidity above $25k (prefer $100k+) with LP locked/burned, holders spread,
+mint/freeze revoked, real volume, not vertical, real catalyst, and a
+small-size plan you can lose 100% of. Any hard fail = BLOCKED, missing data
+= NOT YET. Never a guarantee, never a made-up probability.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",
