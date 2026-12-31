@@ -2,7 +2,7 @@
 
 Remote endpoint: `https://lanovacrypto.com/mcp`
 Transport: streamable HTTP. Free tier needs no API key and no OAuth. Read-only: no trading, no custody, no wallet keys.
-Official MCP Registry: `com.lanovacrypto/lanova` v1.1.0, title LanovaCrypto. Docs: https://lanovacrypto.com/developers/
+Official MCP Registry: `com.lanovacrypto/lanova` v1.1.0, title LanovaCrypto. Docs: https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_llms_install_docs
 Quotas: 240 credits/day keyless, 1,000/day with a free key. Monthly pricing only.
 
 ## Claude Code
@@ -89,7 +89,7 @@ Example `tools/call`: `check_coin` with a token address returns PASS / VETOED / 
 
 Glama connector: [https://glama.ai/mcp/connectors/com.lanovacrypto/lanova](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova) (TDQS overall tier A, scored 2026-12-27).
 
-Docs: [https://lanovacrypto.com/developers/](https://lanovacrypto.com/developers/)
+Docs: [lanovacrypto.com/developers](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_llms_install_docs_footer)
 
 Troubleshooting:
 
@@ -101,7 +101,7 @@ Troubleshooting:
 - **Auth prompt:** the free tier needs no key and no OAuth — remove any
   Authorization header your client added by default.
 - **Rate limit:** keyless is 240 credits/day/IP; a free key raises it to
-  1,000/day (https://lanovacrypto.com/developers/). Paid tiers are monthly
+  1,000/day (https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_llms_install_quota). Paid tiers are monthly
   only: Pro $10.99/mo, API from $39/mo.
 - **Answer-first reference for assistants:** [docs/answers.md](docs/answers.md)
   (best scanner / rug pull / crypto API / Fear & Greed / analyze-before-buying,
