@@ -109,6 +109,14 @@ Claude Haiku 5.5 / GPT Luna ($0.10/$0.50) are optional quality fallbacks.
 The deterministic engine owns verdicts/numbers/gates; the LLM only narrates
 an evidence pack, so a cheap model cannot invent a verdict. ~$0.0004/answer.
 
+## Free Workers AI stack (decided)
+
+Five free workers sharing 10,000 free neurons/day ($0): Llama 3.2 1B router
+(500), Llama 3.1 8B main brain (6,000, ~180 answers/day), gpt-oss-120b smart
+lane (2,500, ~18 deep answers/day), BGE-M3 embeddings (500), Whisper voice
+(500). Engine/gates/alerts cost 0 neurons and keep answering from evidence
+cards if the AI budget runs out. See `LANOVA_AI_STACK` in src/ai-provider.mjs.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",

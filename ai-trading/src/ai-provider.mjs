@@ -73,3 +73,33 @@ export function freeAnswersPerDay(m, inTokens = 3000, outTokens = 600) {
 }
 // Plus free Cloudflare Workers themselves (the runners): cron jobs for the
 // breakout spotter/freezer/alerts, KV/D1/R2 free tiers — already in use.
+
+// THE LANOVA AI SECTION STACK — decided 2026-12-31, 100% free Workers AI.
+// Five workers, each one job, sharing the 10,000 free neurons/day.
+// Everything else (verdicts, gates, breakout alerts, trade setup) is
+// deterministic engine code = 0 neurons, always on, even if AI budget runs out.
+export const LANOVA_AI_STACK = [
+  { slot: "router", model: "@cf/meta/llama-3.2-1b-instruct", budgetNeurons: 500,
+    job: "Reads the question, sends it to the right lane (coin / news / teach / trade / breakout)",
+    volume: "~500 routes/day" },
+  { slot: "brain", model: "@cf/meta/llama-3.1-8b-instruct-fp8-fast", budgetNeurons: 6000,
+    job: "Main voice — explains PASS/VETOED, coin dossier, teaches lessons, news answers",
+    volume: "~180 full answers/day" },
+  { slot: "smart", model: "@cf/openai/gpt-oss-120b", budgetNeurons: 2500,
+    job: "Deep research + day-trading board reasoning, hard questions only",
+    volume: "~18 deep answers/day, Pro-first" },
+  { slot: "memory", model: "@cf/baai/bge-m3", budgetNeurons: 500,
+    job: "Embeddings — finds the right Lanova Learn guide / news story by meaning",
+    volume: "thousands of lookups/day" },
+  { slot: "voice", model: "@cf/openai/whisper-large-v3-turbo", budgetNeurons: 500,
+    job: "Voice questions -> text (users talk to Lanova like Paul talks to Iggy)",
+    volume: "reserve slice" },
+];
+export const STACK_RULES = [
+  "Total = 10,000 free neurons/day. $0. No card, no new vendor.",
+  "Budget out = engine still answers with templated evidence cards (verdict, checks, links) — section never goes dark, only the chatty voice pauses until midnight UTC.",
+  "Cache repeat answers (same coin + same scan) — one neuron spend serves everyone.",
+  "Breakout alerts, trade setup, gates: 0 neurons, deterministic, always live.",
+  "Skip for now: FLUX images + Llama 4 Scout vision — nice later, they eat budget the brain needs.",
+  "Upgrade trigger: brain budget runs out 7 days straight = traffic is real; then Workers Paid ($5/mo base + fractions of a cent/answer) or Claude Haiku fallback — Paul decides, nothing auto-charges.",
+];

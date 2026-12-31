@@ -176,3 +176,10 @@ test("free Workers AI: 8B gives hundreds of free answers/day, 120B far fewer", (
   assert.ok(freeAnswersPerDay(FREE_WORKERS_AI[1]) < 100);
   assert.ok(FREE_WORKERS_AI.length >= 8);
 });
+
+import { LANOVA_AI_STACK, STACK_RULES } from "../src/ai-provider.mjs";
+test("Lanova AI stack: five free workers, budget sums to 10,000 neurons", () => {
+  assert.equal(LANOVA_AI_STACK.length, 5);
+  assert.equal(LANOVA_AI_STACK.reduce((s, w) => s + w.budgetNeurons, 0), 10000);
+  assert.ok(STACK_RULES.some(r => r.includes("$0")));
+});
