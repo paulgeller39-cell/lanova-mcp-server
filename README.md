@@ -1,88 +1,59 @@
-# Lanova Crypto MCP Server
+# LanovaCrypto MCP Server
 
-Free crypto safety verdicts for AI agents. Before a memecoin buy approval, your agent calls Lanova and gets **PASS / VETOED / NO VERDICT YET** with the named reasons — honeypot sellability, top-10 holder concentration, LP lock/burn, liquidity, mint/freeze authority — for 400 coins per scan. Missing data is labeled **NO VERDICT YET**, never a pass, and every result shows its freshness age (LIVE/DELAYED/STALE).
+[![LanovaCrypto MCP connector](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova/badges/score.svg)](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.lanovacrypto%2Flanova-blue)](https://registry.modelcontextprotocol.io/v0/servers?search=com.lanovacrypto/lanova)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-Hosted remote server (streamable HTTP) at `https://lanovacrypto.com/mcp`. Read-only. No API key, no OAuth, no trading, no custody, no keys handled.
+Crypto safety scanner for AI agents: 400-coin scans with **PASS**, **VETOED with named reasons**, or **NO VERDICT YET**. Free, no key, read-only, no custody, cannot trade.
 
-Glama connector: [Lanova Crypto Analyzer](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova) — Glama TDQS overall tier **A** (scored 2026-12-27).
+- **Endpoint:** `https://lanovacrypto.com/mcp` (streamable-http, no auth)
+- **Docs:** https://lanovacrypto.com/developers/
+- **Scanner:** https://lanovacrypto.com/scanner/
+- **Registry:** `com.lanovacrypto/lanova` (Official MCP Registry)
+- **Glama:** https://glama.ai/mcp/connectors/com.lanovacrypto/lanova
 
-Developer docs: [https://lanovacrypto.com/developers/](https://lanovacrypto.com/developers/)
+## Install / connect
 
-[![Glama](https://img.shields.io/badge/Glama-Lanova%20Crypto%20Analyzer-0b1322)](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova)
-[![Star on GitHub](https://img.shields.io/github/stars/paulgeller39-cell/lanova-mcp-server?style=social)](https://github.com/paulgeller39-cell/lanova-mcp-server)
-
-## Install (remote, free, no key)
-
-Endpoint for every client: `https://lanovacrypto.com/mcp`
-
-### Cursor
-
-In `~/.cursor/mcp.json` (or the project `.cursor/mcp.json`):
+No install and no API key. Point any streamable-http MCP client at the endpoint:
 
 ```json
 {
   "mcpServers": {
-    "lanova": {
+    "lanovacrypto": {
       "url": "https://lanovacrypto.com/mcp"
     }
   }
 }
 ```
 
-### Claude Desktop
+Client-specific config keys vary (`url` vs `serverUrl`); use your client's remote/streamable-http option. Optional free API key (1,000 credits/day vs 240/day keyless) via https://lanovacrypto.com/developers/ — the MCP server itself works keyless.
 
-Claude Desktop's config file talks to local stdio servers. Bridge the remote endpoint with [`mcp-remote`](https://github.com/punkpeye/mcp-remote) in `claude_desktop_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "lanova": {
-      "command": "npx",
-      "args": ["-y", "mcp-remote", "https://lanovacrypto.com/mcp"]
-    }
-  }
-}
-```
-
-If your Claude Desktop build offers a custom connector URL instead, use `https://lanovacrypto.com/mcp` there. No key is required.
-
-### Windsurf
-
-In Cascade's `mcp_config.json`:
-
-```json
-{
-  "mcpServers": {
-    "lanova": {
-      "serverUrl": "https://lanovacrypto.com/mcp"
-    }
-  }
-}
-```
-
-That is the whole install. `tools/list` returns **8** read-only tools:
+## Tools (8, all read-only)
 
 | Tool | What it does |
-| --- | --- |
-| `hot_coins` | Latest merged AlphaPulse + RawScan ranking, with `scanned_at`, age, and LIVE/DELAYED/STALE freshness |
-| `check_coin` | One coin by contract address or ticker in the latest merged scan |
-| `analyzer_scoreboard` | Published accuracy record, losing numbers first; probabilities withheld until Gate G4 passes |
-| `scan_summary` | Reconciled scan counts: scanned = PASS + VETOED + NO VERDICT YET |
-| `check_token` | Stored verdict for one token by chain and address, with per-check PASS/FAIL/NOT_CHECKED rows |
-| `safety_report` | Published safety report summary for one token, or NOT CHECKED if none exists |
-| `batch_check` | Up to 20 tokens by chain and address in one call |
-| `route_check` | Read-only LI.FI route comparison, with an optional Lanova verdict. No execution, nothing signable |
+|---|---|
+| `hot_coins` | Latest scan's hot coins with safety verdicts attached |
+| `check_coin` | Safety verdict for a coin by symbol/name |
+| `analyzer_scoreboard` | Published Analyzer accuracy scoreboard, losses first |
+| `scan_summary` | Latest 400-coin scan summary: PASS / VETOED / NO VERDICT YET counts |
+| `check_token` | Token safety check by chain + contract/mint address |
+| `safety_report` | Full safety report with per-check evidence |
+| `batch_check` | Batch-check a list of tokens |
+| `route_check` | Read-only swap-route check with verdict (no execution) |
 
-## Example
+## Honesty labels (please preserve in agent output)
 
-Call `check_coin` with a token address before approving a buy. Proceed only on PASS, surface the named reasons on VETOED, and treat NO VERDICT YET as unknown — never as safe.
+- **PASS is not safe** and not a buy signal.
+- **NO VERDICT YET / NOT CHECKED = missing data, never a pass.**
+- Probabilities are withheld; the Analyzer scoreboard publishes losing numbers first.
+- Research data only — **not financial advice**. LanovaCrypto never holds funds.
 
-For a list of new tokens, call `batch_check` (up to 20). Use `route_check` only to inspect a LI.FI route; it does not place or sign a swap.
+## API (same data, REST)
 
-## Pricing
+- Docs: https://lanovacrypto.com/api/v1/docs · OpenAPI: https://lanovacrypto.com/api/v1/openapi.json
+- Free keyless: 240 credits/day/IP · Free key: 1,000/day · Paid API from $39/mo, monthly only
+- Pro: $10.99/mo after a 7-day free trial · Safe Swap fee: 0.50%
 
-Safety verdicts are free forever (keyless API 240 credits/day, free MCP). Paid tiers buy volume, never a different verdict: Builder $39/mo (10,000 credits/day), Business $149/mo (66,666/day), Scale $299/mo (200,000/day), Enterprise $499/mo (500,000/day), live on Whop with automatic activation. Docs: [https://lanovacrypto.com/developers/](https://lanovacrypto.com/developers/)
+## License
 
-Honesty line: our analyzer is still calibrating with 0 proved predictions, we publish wins and losses, and we never promise profits. Research data, not financial advice.
-
-I run Lanova. — Paul Geller, [https://lanovacrypto.com](https://lanovacrypto.com)
+MIT — see [LICENSE](LICENSE).
