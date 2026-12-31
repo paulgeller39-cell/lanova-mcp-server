@@ -12,6 +12,7 @@
 | **Connect in 60 seconds** — endpoint `https://lanovacrypto.com/mcp`, no auth (configs below) | **[Get a free key → 1,000/day](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_free_key)** (vs 240/day keyless) |
 | **[See real example output](docs/examples.md)** — 400 scanned, 32 PASS, 328 VETOED in one live snapshot | **[Builder $39/mo → 10,000/day](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_builder)** · monthly only |
 | [Live scanner](https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_scanner) | [Developer docs](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_docs) |
+| API tiers $39/$149/$299/$499/mo · monthly only · Safe Swap 0.50% | **[Pro $10.99/mo → 7-day free trial](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_pro_trial)** (card upfront, auto-charge day 8 unless cancelled) |
 
 - **Endpoint:** `https://lanovacrypto.com/mcp` (streamable-http, no auth)
 - **Registry:** `com.lanovacrypto/lanova` v1.1.0, title LanovaCrypto (Official MCP Registry) · [Glama](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova)
