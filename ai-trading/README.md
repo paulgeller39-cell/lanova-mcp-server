@@ -99,6 +99,16 @@ signs, risks, and invalidation. Safety first: a VETOED coin pumping is a
 TRAP alert, never a buy alert. Stale feed (>30m) = no alert. Signs score is
 not a probability; every alert gets outcome-labelled so accuracy is earned.
 
+## Which AI powers it
+
+Hybrid, cheapest-first (`src/ai-provider.mjs`, prices checked 2026-12-31):
+Cloudflare Workers AI Llama 3.1 8B ($0.045/$0.384 per 1M) for everyday
+answers and teaching, gpt-oss-120b ($0.35/$0.75) for deep research — both
+inside the existing Cloudflare account with 10,000 free neurons/day.
+Claude Haiku 5.5 / GPT Luna ($0.10/$0.50) are optional quality fallbacks.
+The deterministic engine owns verdicts/numbers/gates; the LLM only narrates
+an evidence pack, so a cheap model cannot invent a verdict. ~$0.0004/answer.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",

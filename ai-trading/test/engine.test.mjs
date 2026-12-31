@@ -161,3 +161,11 @@ test("breakout spotter: signs stack = alert, vetoed pumping = trap, stale = no a
     generatedAt:"2026-12-30T07:25:00Z", now:new Date("2026-12-31T07:10:00Z") });
   assert.equal(stale.status, "NO_ALERT_STALE_FEED"); assert.equal(stale.alerts.length, 0);
 });
+
+import { AI_OPTIONS, AI_PLAN, costPerAnswer, routeModel } from "../src/ai-provider.mjs";
+test("AI plan: Workers AI default cheapest, research routes smart, cost sane", () => {
+  assert.equal(routeModel("explain").id, "workers-llama-8b");
+  assert.equal(routeModel("research").id, "workers-gpt-oss-120b");
+  assert.ok(costPerAnswer(AI_OPTIONS[0]) < 0.001);
+  assert.match(AI_PLAN.recommendation, /Cloudflare Workers AI/);
+});
