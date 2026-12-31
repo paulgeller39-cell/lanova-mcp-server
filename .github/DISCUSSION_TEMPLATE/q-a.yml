@@ -1,0 +1,43 @@
+title: "[Q&A] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Ask anything about connecting an AI agent to LanovaCrypto — MCP setup
+        (Claude, Cursor, Cline, VS Code, Windsurf), the REST API, quotas, or
+        what a PASS / VETOED / NO VERDICT YET verdict means.
+        Reminder: PASS is not safe or a buy signal, and NO VERDICT YET /
+        NOT CHECKED means missing data, never a pass. Not financial advice.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, and where did you get stuck?
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client / surface
+      options:
+        - Claude Code
+        - Claude Desktop
+        - Cursor
+        - Cline
+        - VS Code
+        - Windsurf
+        - ChatGPT / other MCP client
+        - REST API
+        - Website (lanovacrypto.com)
+        - Other
+    validations:
+      required: false
+  - type: textarea
+    id: details
+    attributes:
+      label: Details (config snippet, tool name, error text)
+      description: Paste the relevant config or error. Never paste API keys, wallet keys, or secrets.
+      render: text
+    validations:
+      required: false
