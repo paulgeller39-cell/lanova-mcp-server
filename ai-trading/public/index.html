@@ -20,6 +20,9 @@ PASS is not a buy signal. NO VERDICT YET means missing data, never a pass.</p>
 <input id="amt" type="number" value="100" min="1" style="width:90px" aria-label="Amount USD">
 <button id="go">Pull research + set up trade</button>
 <div id="out"></div></div>
+<div class="card"><h2>Established coins — today's day-trading candidates</h2>
+<div id="board">Loading established board…</div>
+<p><small>Ask about any news: answers come only from <a href="https://lanovacrypto.com/stories/" style="color:#8fb4ff">Lanova Newsroom</a> stories, dated and linked. Evidence score is not a probability.</small></p></div>
 <div class="card"><h2>Probability, honestly</h2>
 <p id="prob">Calibrating — probability withheld until the labelled-outcome cohort
 clears the gate (n ≥ 400, tight interval). We will not print a made-up %.
@@ -53,4 +56,22 @@ $("go").onclick=async()=>{
    <p>${setup}</p><small>${esc(d.limitations||"")}</small>`;
  }catch(e){$("out").textContent="Research pull failed: "+e.message;}
 };
+fetch("https://lanovacrypto.com/data/screener.json").then(r=>r.json()).then(d=>{
+ const ageH=(Date.now()-new Date(d.generated_at))/3.6e6, stale=ageH>6;
+ const STABLE=new Set(["USDT","USDC","DAI","USDS","PYUSD","RLUSD","U","FDUSD","TUSD","USDE","USD1"]);
+ const rows=d.coins.filter(c=>c.rank<=100&&!STABLE.has(c.symbol)&&c.volume_24h>=5e7&&c.indicators?.rsi14!=null)
+  .map(c=>{const i=c.indicators;let s=0;const why=[];
+   if(c.volume_24h>=1e9){s+=20;why.push("deep liquidity")}else if(c.volume_24h>=1e8){s+=14;why.push("good liquidity")}
+   if(i.vol_ratio>=1.5){s+=15;why.push("volume "+i.vol_ratio+"x avg")}else if(i.vol_ratio>=1){s+=9;why.push("volume "+i.vol_ratio+"x avg")}
+   if(i.atr_pct>=2&&i.atr_pct<=8){s+=15;why.push("ATR "+i.atr_pct+"% tradable range")}
+   if(i.vs_ema20_pct>0&&i.vs_ema50_pct>0){s+=15;why.push("above EMA20+50")}else if(i.vs_ema20_pct>0){s+=8;why.push("above EMA20")}
+   if(i.macd_hist_pct>0){s+=10;why.push("MACD rising")}
+   if(i.rsi14>=40&&i.rsi14<=65){s+=12;why.push("RSI "+i.rsi14)} 
+   if(c.chg24>=1&&c.chg24<=8){s+=8;why.push("+"+c.chg24.toFixed(1)+"% 24h")}
+   return {c,s,why}}).sort((a,b)=>b.s-a.s).slice(0,5);
+ $("board").innerHTML=(stale?`<p class="none"><b>NO PICK for today yet — established data is ${ageH.toFixed(1)}h old (STALE).</b> Watchlist from last snapshot:</p>`
+  :`<p class="pass"><b>Today's candidates to review</b> (evidence-ranked, not picks):</p>`)
+  +rows.map(r=>`<p><b>${esc(r.c.symbol)}</b> score ${r.s} — ${esc(r.why.join(" · "))}</p>`).join("")
+  +`<small>Snapshot ${esc(d.generated_at)} · <a href="https://lanovacrypto.com/screener/" style="color:#8fb4ff">Lanova Screener</a> · <a href="https://lanovacrypto.com/outlook/" style="color:#8fb4ff">Outlook</a></small>`;
+}).catch(e=>$("board").textContent="Board unavailable: "+e.message);
 </script></body></html>

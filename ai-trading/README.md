@@ -33,6 +33,18 @@ and Lanova links (coin page, safety, checker, scanner, analyzer, trade).
 Sections Lanova has no data for say NOT CHECKED. Ticker ambiguity = user
 picks; the AI never guesses a contract address.
 
+## News, established coins, today's day trading
+
+Ask about any news -> answers only from Lanova Newsroom stories, headline +
+date + link, coins touched named, nothing invented. Ask which established
+coins are best for today's day trading -> `src/day-trading.mjs` ranks eligible
+established coins (top 100, non-stable, >=$50M volume) by transparent evidence:
+liquidity, volume vs average, ATR range, EMA trend, RSI, MACD, 24h move, news
+catalyst — each candidate with **why**, risks, and invalidation. Evidence score
+is not a probability. Stale data (>6h) or weak conditions = **NO PICK**, said
+out loud; the established backtest (top-5 35.5% net-positive) has no proved
+edge yet, so candidates are a review watchlist, never guaranteed picks.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",

@@ -7,6 +7,7 @@
 // here, with source + scanned_at. It never invents a probability or a quote.
 import { decisionCard, researchPlan, buildTradeSetup } from "./engine.mjs";
 import { scanSummary, checkToken } from "./lanova-client.mjs";
+import { dayTradingBoard, newsPlan } from "./day-trading.mjs";
 
 const json = (o, s = 200) => new Response(JSON.stringify(o, null, 2),
   { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -15,7 +16,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method !== "POST") return json({ ok: true, service: "lanova-ai-trading",
-      endpoints: ["/api/research", "/api/decision", "/api/trade-setup"] });
+      endpoints: ["/api/research", "/api/decision", "/api/trade-setup", "/api/day-trading", "/api/news"] });
     const body = await req.json().catch(() => ({}));
     try {
       if (url.pathname.endsWith("/api/research")) {
@@ -29,6 +30,11 @@ export default {
         return json(decisionCard({ check, cohort: body.cohort || { n: 0, wins: 0 }, trade: body.trade }));
       }
       if (url.pathname.endsWith("/api/trade-setup")) return json(buildTradeSetup(body));
+      if (url.pathname.endsWith("/api/news")) return json(newsPlan(body.question || ""));
+      if (url.pathname.endsWith("/api/day-trading")) {
+        const d = await (await fetch("https://lanovacrypto.com/data/screener.json")).json();
+        return json(dayTradingBoard({ coins: d.coins, generatedAt: d.generated_at, news: body.news || [] }));
+      }
       return json({ error: "not found" }, 404);
     } catch (e) { return json({ error: String(e.message || e) }, 502); }
   },

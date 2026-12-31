@@ -72,3 +72,20 @@ test("coin query resolver: contract vs ticker, never guesses", () => {
   assert.equal(resolveCoinQuery("0x" + "a".repeat(40)).kind, "contract");
   assert.equal(resolveCoinQuery("tell me about SOL").kind, "ticker_or_name");
 });
+
+import { dayTradingBoard, scoreEstablished, newsPlan } from "../src/day-trading.mjs";
+const est = (over={}) => ({ id:"solana", name:"Solana", symbol:"SOL", rank:6, price:100, chg24:3,
+  volume_24h:2e9, data_status:"indicators",
+  indicators:{ rsi14:55, macd_hist_pct:0.4, vs_ema20_pct:2, vs_ema50_pct:5, vol_ratio:1.8, atr_pct:4 }, ...over });
+test("day-trading candidate explains why, with risks + invalidation", () => {
+  const c = scoreEstablished(est());
+  assert.ok(c.score >= 70); assert.ok(c.why.length >= 4); assert.match(c.scoreLabel, /NOT a probability/);
+  assert.ok(c.invalidation);
+});
+test("stale established data = NO PICK, watchlist labelled snapshot", () => {
+  const b = dayTradingBoard({ coins:[est()], generatedAt:"2026-12-30T11:52:00Z", now:new Date("2026-12-31T07:05:00Z") });
+  assert.equal(b.status, "NO_PICK_STALE_DATA"); assert.match(b.headline, /NO PICK/);
+});
+test("news plan cites dated Lanova stories only", () => {
+  assert.ok(newsPlan("any ETF news?").rules.some(r=>/never invent/.test(r)));
+});
