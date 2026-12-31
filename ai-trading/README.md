@@ -23,6 +23,16 @@ each knows, its live source to pull before answering, and canonical facts
 to the right Lanova surfaces, pulls live, cites Lanova URLs, labels stale
 data STALE, and says NOT CHECKED instead of guessing.
 
+## Any coin, full Lanova file
+
+"tell me the data on any coin" -> `src/coin-dossier.mjs` assembles one dossier
+per coin (established or brand-new): verdict + why passed/vetoed, gated
+probability, price/liquidity/holders, RSI/MACD/EMA/VWAP/ATR, all safety
+checks, tracked record since first seen, news, what would change the answer,
+and Lanova links (coin page, safety, checker, scanner, analyzer, trade).
+Sections Lanova has no data for say NOT CHECKED. Ticker ambiguity = user
+picks; the AI never guesses a contract address.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",

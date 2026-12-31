@@ -56,3 +56,19 @@ test("Lanova Expert knows every Lanova surface", () => {
   assert.match(EXPERT_SYSTEM_PROMPT, /EVERYTHING Lanova/);
   assert.match(EXPERT_SYSTEM_PROMPT, /never Lenovo|PASS is not a buy signal/);
 });
+
+import { coinDossier, resolveCoinQuery } from "../src/coin-dossier.mjs";
+test("any-coin dossier: every section present, missing = NOT CHECKED", () => {
+  const d = coinDossier({ check: { symbol: "XYZ", name: "XYZ Coin", chain: "solana", address: "abc",
+    verdict: "VETOED", checks: [{ name: "liquidity_lock", status: "FAIL", evidence: "LP not locked" }] } });
+  assert.equal(d.coin.symbol, "XYZ");
+  assert.match(d.verdict.whyVetoed[0], /LP not locked/);
+  assert.equal(d.market.status, "NOT_CHECKED");
+  assert.equal(d.indicators.status, "NOT_CHECKED");
+  assert.equal(d.probability.published, false);
+  assert.ok(d.whatWouldChangeIt.length);
+});
+test("coin query resolver: contract vs ticker, never guesses", () => {
+  assert.equal(resolveCoinQuery("0x" + "a".repeat(40)).kind, "contract");
+  assert.equal(resolveCoinQuery("tell me about SOL").kind, "ticker_or_name");
+});
