@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "lanovacrypto": {
+      "type": "http",
+      "url": "https://lanovacrypto.com/mcp"
+    }
+  }
+}

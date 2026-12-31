@@ -25,3 +25,8 @@ Thanks for helping improve LanovaCrypto — a free, read-only crypto safety MCP 
 ## Reporting a wrong verdict
 
 Include the tool name, coin/token (chain + contract/mint address if applicable), the verdict and named reasons you saw, the UTC timestamp, and what evidence you expected. Verdicts change as scans refresh — timestamps matter.
+
+## Examples & showcase
+
+- Working client configs and curl/Python/Node snippets live in [`examples/`](examples/README.md) — improvements there are the easiest first contribution. Test any config you change in a clean client and say which client + version you used.
+- Built something with LanovaCrypto? Share it in [Discussions](https://github.com/paulgeller39-cell/lanova-mcp-server/discussions) so other builders can find it. Keep the honesty labels intact in anything you publish: PASS is not a buy signal, and NO VERDICT YET / NOT CHECKED means missing data, never a pass.

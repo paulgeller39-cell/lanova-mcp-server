@@ -31,6 +31,16 @@ curl -s -X POST https://lanovacrypto.com/mcp \
 
 Expect reconciled counts (`scanned = PASS + VETOED + NO VERDICT YET`) with `scanned_at`, `age_seconds`, and `freshness` (LIVE ≤10m). Full snapshot + agent prompts: [docs/examples.md](docs/examples.md).
 
+Same verdicts over plain REST (keyless, 240 credits/day; free key 1,000/day):
+
+```bash
+curl -s https://lanovacrypto.com/api/v1/scan/summary
+curl -s https://lanovacrypto.com/api/v1/check/solana/<TOKEN_ADDRESS>
+curl -s https://lanovacrypto.com/api/v1/safety/solana/<TOKEN_ADDRESS>
+```
+
+Copy-paste client configs (Claude Desktop, Cursor, VS Code), a curl script, and Python/Node snippets live in [`examples/`](examples/README.md).
+
 ## Install / connect (copy-paste per client)
 
 ### Claude Code
@@ -157,6 +167,7 @@ If LanovaCrypto saved your agent from a bad token, a ⭐ helps other builders fi
 ## Explore LanovaCrypto
 
 - [Scanner400 — live 400-coin safety scan](https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_scanner) — PASS / VETOED / NO VERDICT YET with named reasons. PASS is not a buy signal.
+- [Check a coin — paste a Solana or EVM contract](https://lanovacrypto.com/check/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_check) — 14 named checks, PASS / FLAG / NOT CHECKED. Verify by contract address, not ticker.
 - [Lanova Expert — AI trading research](https://lanovacrypto.com/ai-trading/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_ai_trading) — ask about any coin; verdicts explained on live data, trades only ever set up for you to sign.
 - [Free crypto API](https://lanovacrypto.com/free-crypto-api/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_free_api) — keyless REST + MCP, 240 credits/day free, free key 1,000/day.
 - [Developer docs](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_developers) · [Crypto MCP server](https://lanovacrypto.com/crypto-mcp-server/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_mcp_server) · [Honeypot checker](https://lanovacrypto.com/honeypot-checker/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_honeypot) · [Safety](https://lanovacrypto.com/safety/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_safety) · [Pricing — monthly only](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_pricing)

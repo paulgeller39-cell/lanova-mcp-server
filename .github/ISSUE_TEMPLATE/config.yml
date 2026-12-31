@@ -6,3 +6,9 @@ contact_links:
   - name: LanovaCrypto scanner
     url: https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=repo&utm_campaign=mcp_issue_config_scanner
     about: Live Scanner400 PASS / VETOED / NO VERDICT YET verdicts.
+  - name: Check a coin (paste a contract)
+    url: https://lanovacrypto.com/check/?utm_source=github&utm_medium=repo&utm_campaign=mcp_issue_config_check
+    about: 14 named checks, PASS / FLAG / NOT CHECKED. PASS is not a buy signal.
+  - name: Lanova Expert (AI trading research)
+    url: https://lanovacrypto.com/ai-trading/?utm_source=github&utm_medium=repo&utm_campaign=mcp_issue_config_ai_trading
+    about: Ask about any coin; verdicts explained on live data.

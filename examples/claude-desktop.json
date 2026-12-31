@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "lanovacrypto": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://lanovacrypto.com/mcp"
+      ]
+    }
+  }
+}
