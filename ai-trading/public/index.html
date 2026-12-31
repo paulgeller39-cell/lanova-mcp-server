@@ -23,6 +23,20 @@ PASS is not a buy signal. NO VERDICT YET means missing data, never a pass.</p>
 <div class="card"><h2>Established coins — today's day-trading candidates</h2>
 <div id="board">Loading established board…</div>
 <p><small>Ask about any news: answers come only from <a href="https://lanovacrypto.com/stories/" style="color:#8fb4ff">Lanova Newsroom</a> stories, dated and linked. Evidence score is not a probability.</small></p></div>
+<div class="card"><h2>LI.FI — set up an established-coin trade, you sign</h2>
+<p><small>Same-chain USDC → established coin via LI.FI. Fee 0.50% total itemized
+(0.25% Lanova + 0.25% LI.FI). PASS inspect-only · VETOED / NO VERDICT never sign ·
+exact-amount approval only, never unlimited · quote expires ~60s, re-quoted at signing.</small></p>
+<select id="lchain"><option>ethereum</option><option>base</option><option>arbitrum</option><option>polygon</option><option>bsc</option><option>avalanche</option><option>optimism</option></select>
+<input id="lsym" value="ETH" size="8" aria-label="Symbol">
+<input id="lcontract" value="0x0000000000000000000000000000000000000000" size="30" aria-label="Contract">
+<input id="lamt" type="number" value="100" min="1" style="width:90px" aria-label="Amount USD">
+<button id="lquote">Get LI.FI quote</button>
+<div id="lout"></div>
+<label><input type="checkbox" id="lterms"> I accept the terms / jurisdiction attestation</label><br>
+<button id="lconnect">Connect EVM wallet</button>
+<button id="lsign" disabled>Review + sign in my wallet</button>
+<div id="lstatus"></div></div>
 <div class="card"><h2>Probability, honestly</h2>
 <p id="prob">Calibrating — probability withheld until the labelled-outcome cohort
 clears the gate (n ≥ 400, tight interval). We will not print a made-up %.
@@ -74,4 +88,47 @@ fetch("https://lanovacrypto.com/data/screener.json").then(r=>r.json()).then(d=>{
   +rows.map(r=>`<p><b>${esc(r.c.symbol)}</b> score ${r.s} — ${esc(r.why.join(" · "))}</p>`).join("")
   +`<small>Snapshot ${esc(d.generated_at)} · <a href="https://lanovacrypto.com/screener/" style="color:#8fb4ff">Lanova Screener</a> · <a href="https://lanovacrypto.com/outlook/" style="color:#8fb4ff">Outlook</a></small>`;
 }).catch(e=>$("board").textContent="Board unavailable: "+e.message);
+
+let wallet=null;
+const lparams=()=>({lane:"established",chain:$("lchain").value,contract:$("lcontract").value.trim(),
+ symbol:$("lsym").value.trim().toUpperCase(),amountUsd:+$("lamt").value});
+$("lquote").onclick=async()=>{ $("lout").textContent="Pulling LI.FI quote…";
+ try{ const q=await (await fetch("https://lanovacrypto.com/api/trade/quote/?"+new URLSearchParams(lparams()))).json();
+  if(!q.ok){$("lout").innerHTML="<b>Quote withheld.</b> "+esc(q.error||"NOT CHECKED");return;}
+  $("lout").innerHTML=`<p><b>LI.FI</b> via ${esc((q.route||[]).join(", "))} · sell $${q.sell.amount} USDC → <b>${esc(q.get.symbol)}</b> ≈ $${q.get.usd_value}</p>
+  <p>Min received (raw): ${esc(q.get.min_raw)} · price impact: ${q.price_impact_pct==null?"NOT CHECKED":q.price_impact_pct+"%"}</p>
+  <ul>${q.fees.map(f=>`<li>${esc(f.name)} — $${f.amount_usd}</li>`).join("")}</ul>
+  <small>${esc(q.quote_age_note)} Nothing here is signable yet.</small>`;
+ }catch(e){$("lout").textContent="LI.FI quote NOT CHECKED: "+e.message;} };
+$("lconnect").onclick=async()=>{ if(!window.ethereum){$("lstatus").textContent="No EVM wallet found — install MetaMask/Coinbase Wallet, or use lanovacrypto.com/trade/";return;}
+ const a=await window.ethereum.request({method:"eth_requestAccounts"}); wallet=a[0];
+ $("lstatus").textContent="Wallet connected: "+wallet.slice(0,6)+"…"+wallet.slice(-4); refreshSign(); };
+const refreshSign=()=>{$("lsign").disabled=!(wallet&&$("lterms").checked);};
+$("lterms").onchange=refreshSign;
+$("lsign").onclick=async()=>{ $("lstatus").textContent="Re-gating + re-quoting LI.FI…";
+ try{ const p={...lparams(),wallet,terms:1};
+  const prep=await (await fetch("https://lanovacrypto.com/api/trade/prepare/?"+new URLSearchParams(p))).json();
+  if(!prep.ok||!prep.signable) throw new Error(prep.error||"Prepare withheld. Nothing signable.");
+  const q=await (await fetch("https://lanovacrypto.com/api/trade/lifi/quote-signable?"+new URLSearchParams(p))).json();
+  const act=q.action||{},txr=q.transactionRequest||{},est=q.estimate||{};
+  if(!txr.to||!txr.data) throw new Error("No transaction request. Nothing signable.");
+  if(String(act.toToken?.address).toLowerCase()!==String(prep.contract).toLowerCase())
+    throw new Error("Destination mismatch — aborted, sign nothing.");
+  if(String(act.fromAmount)!==String(prep.sell.amount_raw)) throw new Error("Amount mismatch — aborted.");
+  // Exact-amount USDC approval only, if allowance is short.
+  const spender=est.approvalAddress, token=prep.sell.token, raw=BigInt(prep.sell.amount_raw);
+  const pad=a=>a.replace("0x","").padStart(64,"0");
+  const allow=await window.ethereum.request({method:"eth_call",params:[{to:token,
+    data:"0xdd62ed3e"+pad(wallet)+pad(spender)},"latest"]});
+  if(BigInt(allow)<raw){ $("lstatus").textContent="Step 1 of 2: approve exact USDC amount (never unlimited)…";
+    const ah=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:wallet,to:token,
+      data:"0x095ea7b3"+pad(spender)+raw.toString(16).padStart(64,"0")}]});
+    $("lstatus").textContent="Approval sent "+ah+" — wait for it to confirm, then tap sign again for a fresh quote."; return; }
+  $("lstatus").textContent="Step 2 of 2: sign the swap in your wallet. Check it matches the review.";
+  const hash=await window.ethereum.request({method:"eth_sendTransaction",params:[{from:wallet,
+    to:txr.to,data:txr.data,value:txr.value||"0x0",gas:txr.gasLimit}]});
+  $("lstatus").innerHTML="Sent: "+esc(hash)+" · tracking via LI.FI status…";
+  const st=await (await fetch("https://lanovacrypto.com/api/trade/lifi/status?txHash="+hash)).json();
+  $("lstatus").innerHTML+=" "+esc(st.status||st.substatus||"pending");
+ }catch(e){$("lstatus").textContent="Stopped: "+e.message;} };
 </script></body></html>

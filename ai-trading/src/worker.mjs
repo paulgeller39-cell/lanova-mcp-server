@@ -8,6 +8,7 @@
 import { decisionCard, researchPlan, buildTradeSetup } from "./engine.mjs";
 import { scanSummary, checkToken } from "./lanova-client.mjs";
 import { dayTradingBoard, newsPlan } from "./day-trading.mjs";
+import { lifiQuote, lifiPrepare, lifiStatus } from "./lifi.mjs";
 
 const json = (o, s = 200) => new Response(JSON.stringify(o, null, 2),
   { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -16,7 +17,7 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     if (req.method !== "POST") return json({ ok: true, service: "lanova-ai-trading",
-      endpoints: ["/api/research", "/api/decision", "/api/trade-setup", "/api/day-trading", "/api/news"] });
+      endpoints: ["/api/research", "/api/decision", "/api/trade-setup", "/api/day-trading", "/api/news", "/api/lifi-quote", "/api/lifi-prepare", "/api/lifi-status"] });
     const body = await req.json().catch(() => ({}));
     try {
       if (url.pathname.endsWith("/api/research")) {
@@ -35,6 +36,9 @@ export default {
         const d = await (await fetch("https://lanovacrypto.com/data/screener.json")).json();
         return json(dayTradingBoard({ coins: d.coins, generatedAt: d.generated_at, news: body.news || [] }));
       }
+      if (url.pathname.endsWith("/api/lifi-quote")) return json(await lifiQuote(body));
+      if (url.pathname.endsWith("/api/lifi-prepare")) return json(await lifiPrepare(body));
+      if (url.pathname.endsWith("/api/lifi-status")) return json(await lifiStatus(body));
       return json({ error: "not found" }, 404);
     } catch (e) { return json({ error: String(e.message || e) }, 502); }
   },

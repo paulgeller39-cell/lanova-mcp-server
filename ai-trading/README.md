@@ -45,6 +45,18 @@ is not a probability. Stale data (>6h) or weak conditions = **NO PICK**, said
 out loud; the established backtest (top-5 35.5% net-positive) has no proved
 edge yet, so candidates are a review watchlist, never guaranteed picks.
 
+## LI.FI lane (established EVM coins)
+
+`src/lifi.mjs` + UI panel: AI sets up a same-chain USDC -> established-coin
+trade through LI.FI (Lanova server proxy, integrator=lanova, fee=0.0025 =
+0.25% Lanova + 0.25% LI.FI = 0.50% total, itemized), validates destination /
+sell token / amount against the reviewed contract (any mismatch aborts),
+exact-amount USDC approval only (never unlimited), re-quote after approval,
+unsigned `transactionRequest` signed in the user's own wallet, LI.FI status
+tracking. Cross-chain and sell-side/exits are not wired yet and are labelled
+as such. Verified live 2026-12-31: $100 USDC -> ETH via 1inch, fees
+$0.2499 + $0.2499 + gas, min received shown, price impact NOT CHECKED.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",

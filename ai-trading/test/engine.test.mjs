@@ -89,3 +89,24 @@ test("stale established data = NO PICK, watchlist labelled snapshot", () => {
 test("news plan cites dated Lanova stories only", () => {
   assert.ok(newsPlan("any ETF news?").rules.some(r=>/never invent/.test(r)));
 });
+
+import { validateLifiQuoteCard, validateSignable, lifiPrepare } from "../src/lifi.mjs";
+test("LI.FI quote card requires 0.25+0.25 itemized + min received", () => {
+  const good = validateLifiQuoteCard({ ok:true, provider:"LI.FI", signable:false, route:["1inch"],
+    sell:{symbol:"USDC",amount:100}, get:{symbol:"ETH",min_raw:"123"}, price_impact_pct:null,
+    fees:[{name:"Lanova fee (0.25%)",amount_usd:0.25},{name:"LI.FI fee (0.25%)",amount_usd:0.25}] });
+  assert.equal(good.ok, true); assert.equal(good.card.priceImpactLabel, "NOT CHECKED");
+  assert.equal(validateLifiQuoteCard({ ok:true, provider:"LI.FI", signable:true, fees:[], get:{} }).ok, false);
+});
+test("LI.FI signable validation aborts on any mismatch", () => {
+  const prep = { contract:"0xAAA", sell:{ token:"0xUSDC", amount_raw:"100000000" } };
+  const q = { action:{ toToken:{address:"0xaaa"}, fromToken:{address:"0xusdc"}, fromAmount:"100000000" },
+    transactionRequest:{ to:"0xrouter", data:"0x1234" } };
+  assert.equal(validateSignable(q, prep).ok, true);
+  q.action.toToken.address = "0xEVIL";
+  assert.equal(validateSignable(q, prep).ok, false);
+});
+test("LI.FI prepare requires terms + wallet before any quote", async () => {
+  assert.equal((await lifiPrepare({})).status, "TERMS_REQUIRED");
+  assert.equal((await lifiPrepare({ terms:true })).status, "WALLET_REQUIRED");
+});
