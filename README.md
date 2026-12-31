@@ -150,7 +150,7 @@ Same data over REST: [API docs](https://lanovacrypto.com/api/v1/docs?utm_source=
 
 ## Support & contributing
 
-Questions, integration help, or a verdict you want explained: open an [issue](https://github.com/paulgeller39-cell/lanova-mcp-server/issues) — integration questions welcome, not just bugs. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [CHANGELOG.md](CHANGELOG.md). Never commit secrets or API keys.
+Questions, integration help, or a verdict you want explained: start a [Discussion](https://github.com/paulgeller39-cell/lanova-mcp-server/discussions) or open an [issue](https://github.com/paulgeller39-cell/lanova-mcp-server/issues) — integration questions welcome, not just bugs. New tools are announced in [Releases](https://github.com/paulgeller39-cell/lanova-mcp-server/releases) (Watch → Releases to follow along). See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [CHANGELOG.md](CHANGELOG.md). Never commit secrets or API keys.
 
 If LanovaCrypto saved your agent from a bad token, a ⭐ helps other builders find it.
 
