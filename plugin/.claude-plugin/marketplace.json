@@ -1,0 +1,23 @@
+{
+  "name": "lanovacrypto",
+  "description": "LanovaCrypto plugins: honest crypto safety verdicts via remote MCP.",
+  "owner": {
+    "name": "Paul Geller",
+    "url": "https://lanovacrypto.com/"
+  },
+  "plugins": [
+    {
+      "name": "lanovacrypto",
+      "displayName": "LanovaCrypto",
+      "source": "./",
+      "description": "Check a token before you buy: PASS / VETOED / NO VERDICT YET with per-check evidence. 8 read-only tools, keyless free tier.",
+      "category": "finance",
+      "tags": [
+        "crypto",
+        "token-safety",
+        "scanner",
+        "mcp"
+      ]
+    }
+  ]
+}

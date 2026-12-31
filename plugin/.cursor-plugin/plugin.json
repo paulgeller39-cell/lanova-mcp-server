@@ -1,0 +1,31 @@
+{
+  "name": "lanovacrypto",
+  "displayName": "LanovaCrypto",
+  "version": "1.1.0",
+  "description": "Honest crypto safety verdicts (PASS / VETOED / NO VERDICT YET) with per-check evidence, via the LanovaCrypto remote MCP server. 8 read-only tools, no key needed. PASS is not a buy signal.",
+  "author": {
+    "name": "Paul Geller",
+    "url": "https://lanovacrypto.com/"
+  },
+  "homepage": "https://lanovacrypto.com/developers/",
+  "repository": "https://github.com/paulgeller39-cell/lanova-mcp-server",
+  "license": "MIT",
+  "keywords": [
+    "crypto",
+    "token-safety",
+    "rug-pull-checker",
+    "scanner",
+    "mcp",
+    "solana",
+    "ethereum"
+  ],
+  "logo": "./assets/logo.png",
+  "category": "Finance",
+  "tags": [
+    "crypto",
+    "token-safety",
+    "scanner",
+    "mcp"
+  ],
+  "mcpServers": "./mcp.json"
+}

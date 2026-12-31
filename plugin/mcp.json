@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lanovacrypto": {
+      "type": "streamable-http",
+      "url": "https://lanovacrypto.com/mcp"
+    }
+  }
+}

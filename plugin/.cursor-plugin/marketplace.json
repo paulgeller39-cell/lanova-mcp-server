@@ -1,0 +1,14 @@
+{
+  "name": "lanovacrypto",
+  "owner": {
+    "name": "Paul Geller",
+    "url": "https://lanovacrypto.com/"
+  },
+  "plugins": [
+    {
+      "name": "lanovacrypto",
+      "source": "./",
+      "description": "Honest crypto safety verdicts (PASS / VETOED / NO VERDICT YET) with per-check evidence, via the LanovaCrypto remote MCP server. 8 read-only tools, no key needed. PASS is not a buy signal."
+    }
+  ]
+}
