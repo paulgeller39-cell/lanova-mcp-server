@@ -13,6 +13,7 @@ import { routeQuote, routePrepare } from "./router.mjs";
 import { teachPlan } from "./teach.mjs";
 import { breakoutBoard } from "./breakout.mjs";
 import { askLanova, transcribe, NeuronBudget } from "./orchestrator.mjs";
+import { watchlistReport, portfolioReport, compareCoins, dailyBriefing } from "./features.mjs";
 const budget = new NeuronBudget(); // KV-backed in production
 
 const json = (o, s = 200) => new Response(JSON.stringify(o, null, 2),
@@ -62,6 +63,13 @@ export default {
         return json(audio ? await transcribe(env?.AI, budget, audio) : { text: null });
       }
       if (url.pathname.endsWith("/api/ai-status")) return json({ budget: budget.status(), cost: "$0 free tier" });
+      if (url.pathname.endsWith("/api/watchlist")) return json(watchlistReport(body.items || [], body.checks || {}));
+      if (url.pathname.endsWith("/api/portfolio")) return json(portfolioReport(body.holdings || [], body.checks || {}));
+      if (url.pathname.endsWith("/api/compare")) return json(compareCoins(body.a || {}, body.b || {}));
+      if (url.pathname.endsWith("/api/briefing")) {
+        const scan = await scanSummary(env?.LANOVA_API_KEY).catch(() => null);
+        return json(dailyBriefing({ scan, breakout: body.breakout, dayTrading: body.dayTrading, news: body.news || [], fearGreed: body.fearGreed }));
+      }
       return json({ error: "not found" }, 404);
     } catch (e) { return json({ error: String(e.message || e) }, 502); }
   },

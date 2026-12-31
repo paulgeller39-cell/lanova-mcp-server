@@ -127,6 +127,14 @@ validator rejects invented figures. Neuron budget per slot + answer cache;
 budget out = evidence-card answers, section never dark, $0. Endpoints:
 POST /api/ask, /api/voice, /api/ai-status.
 
+## Features
+
+Breakout alerts (Telegram/Discord format, 6h cooldown, re-alert on score
+jump), watchlist verdict-change flags, portfolio check (vetoed holdings
+shouted first), honest coin compare, and the Lanova Daily Briefing card.
+All deterministic, 0 neurons. Endpoints: /api/watchlist /api/portfolio
+/api/compare /api/briefing.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",

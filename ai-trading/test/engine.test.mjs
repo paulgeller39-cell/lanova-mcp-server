@@ -204,3 +204,23 @@ test("five workers together: route+memory+brain, validator, budget fallback", as
   const r3 = await askLanova(mockAI, broke, { question: "explain pass", evidence: { card: "CARD" } });
   assert.equal(r3.budgetOut, true); assert.equal(r3.answer, "CARD"); // never goes dark
 });
+
+import { AlertGate, formatAlert, watchlistReport, portfolioReport, compareCoins, dailyBriefing } from "../src/features.mjs";
+test("features: alert cooldown, watchlist change, portfolio veto, compare, briefing", () => {
+  const coin = { ticker:"HOT", chain:"solana", contract:"abc", score:80, alert:"🚨 HOT signs",
+    signs:["volume 5x"], risks:[], invalidation:"volume dies" };
+  const gate = new AlertGate();
+  assert.equal(gate.shouldSend(coin, 1000).send, true);
+  assert.equal(gate.shouldSend(coin, 2000).send, false); // cooldown
+  assert.equal(gate.shouldSend({ ...coin, score: 95 }, 3000).send, true); // jumped
+  assert.match(formatAlert(coin).text, /not a guarantee/);
+  const wl = watchlistReport([{ chain:"solana", address:"x", symbol:"X", lastVerdict:"PASS" }],
+    { "solana:x": { verdict:"VETOED" } });
+  assert.match(wl[0].status, /NOW VETOED/);
+  const pf = portfolioReport([{ chain:"solana", address:"x", symbol:"X" }], { "solana:x": { verdict:"VETOED" } });
+  assert.match(pf.headline, /VETOED/);
+  assert.match(compareCoins({ symbol:"A", verdict:"VETOED" }, { symbol:"B", verdict:"VETOED" }).verdict, /neither/);
+  const br = dailyBriefing({ scan:{ pass:33, vetoed:329, no_verdict_yet:38, scanned:400, freshness:"LIVE", scanned_at:"t" },
+    breakout:{ status:"NO_ALERT_STALE_FEED", alerts:[] }, dayTrading:{ headline:"NO PICK stale" } });
+  assert.match(br.scanner, /33 PASS/); assert.match(br.breakout[0], /stale/);
+});
