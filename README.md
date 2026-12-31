@@ -13,9 +13,11 @@
 | **[See real example output](docs/examples.md)** — 400 scanned, 32 PASS, 328 VETOED in one live snapshot | **[Builder $39/mo → 10,000/day](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_builder)** · monthly only |
 | [Live scanner](https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_scanner) | [Developer docs](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_docs) |
 
+⭐ **Star** this repo if it helps your agent avoid a bad token, and **Watch → Releases** to get notified of new tools — that's how other builders find it.
+
 - **Endpoint:** `https://lanovacrypto.com/mcp` (streamable-http, no auth)
 - **Registry:** `com.lanovacrypto/lanova` v1.1.0, title LanovaCrypto (Official MCP Registry) · [Glama](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova)
-- **For AI agents:** https://lanovacrypto.com/llms.txt · install notes in [llms-install.md](llms-install.md)
+- **For AI agents:** [llms.txt](https://lanovacrypto.com/llms.txt?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_llms) · install notes in [llms-install.md](llms-install.md)
 
 ## Try it in 30 seconds (no install)
 
@@ -96,16 +98,16 @@ Then ask: *"Use LanovaCrypto scan_summary — how many of the 400 passed, and ho
 | Tier | Price | Credits/day |
 |---|---|---|
 | Keyless | Free, no signup | 240 |
-| Free key | Free | 1,000 |
-| Pro | $10.99/mo, 7-day free trial | 5,000 |
-| **Builder** | **$39/mo** | **10,000** |
-| Business | $149/mo | 66,666 |
-| Scale | $299/mo | 200,000 |
-| Enterprise | $499/mo | 500,000 |
+| [Free key](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_tier_free) | Free | 1,000 |
+| [Pro](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_tier_pro) | $10.99/mo, 7-day free trial | 5,000 |
+| **[Builder](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_tier_builder)** | **$39/mo** | **10,000** |
+| [Business](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_tier_business) | $149/mo | 66,666 |
+| [Scale](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_tier_scale) | $299/mo | 200,000 |
+| [Enterprise](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_tier_enterprise) | $499/mo | 500,000 |
 
 Pro trial: card required upfront, auto-charge on day 8 unless cancelled in Whop. Safe Swap fee: 0.50% total, itemized before you sign. [Get a free key](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_pricing_free_key) · [Full pricing](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_pricing)
 
-Same data over REST: [API docs](https://lanovacrypto.com/api/v1/docs) · [OpenAPI](https://lanovacrypto.com/api/v1/openapi.json)
+Same data over REST: [API docs](https://lanovacrypto.com/api/v1/docs?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_api_docs) · [OpenAPI](https://lanovacrypto.com/api/v1/openapi.json?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_openapi)
 
 ## FAQ
 
@@ -121,7 +123,7 @@ Same data over REST: [API docs](https://lanovacrypto.com/api/v1/docs) · [OpenAP
 
 Questions, integration help, or a verdict you want explained: open an [issue](https://github.com/paulgeller39-cell/lanova-mcp-server/issues) — integration questions welcome, not just bugs. See [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and [CHANGELOG.md](CHANGELOG.md). Never commit secrets or API keys.
 
-If LanovaCrypto saved your agent from a bad token, a ⭐ helps other builders find it.
+If LanovaCrypto saved your agent from a bad token, a ⭐ star helps other builders find it, and Watch → Releases keeps you posted on new tools.
 
 ## License
 

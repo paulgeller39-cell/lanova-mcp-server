@@ -1,0 +1,30 @@
+name: API key / quota help
+description: Free key, quota limits, or paid-tier questions (never paste your key)
+title: "[key-help] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Never paste your API key, wallet keys, or payment details in an issue.**
+        Quotas: 240/day keyless, 1,000/day free key, Builder $39/mo = 10,000/day (monthly only).
+        Get a free key: https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_issue_key_help
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Which tier are you on?
+      options: [Keyless (240/day), Free key (1,000/day), Pro, Builder, Business, Scale, Enterprise, Not sure]
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Tool/endpoint called, HTTP status or error text (redact your key), and UTC timestamp.
+    validations:
+      required: true
+  - type: input
+    id: client
+    attributes:
+      label: Client
+      description: e.g. Claude Code, Cursor, Cline, custom REST client

@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: LanovaCrypto developers docs
-    url: https://lanovacrypto.com/developers/
+    url: https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_issue_config_developers
     about: MCP endpoint, 8 read-only tools, quotas (240/day keyless, 1,000/day free key), and API pricing (monthly only).
   - name: LanovaCrypto scanner
-    url: https://lanovacrypto.com/scanner/
+    url: https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=repo&utm_campaign=mcp_issue_config_scanner
     about: Live Scanner400 PASS / VETOED / NO VERDICT YET verdicts.

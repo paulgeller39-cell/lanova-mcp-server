@@ -3,7 +3,7 @@
 Thanks for helping improve LanovaCrypto — a free, read-only crypto safety MCP server and API for AI agents and developers.
 
 - Endpoint: `https://lanovacrypto.com/mcp` (streamable-http, no auth, 8 read-only tools)
-- Docs: https://lanovacrypto.com/developers/
+- Docs: https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_contributing_docs
 - Official MCP Registry: `com.lanovacrypto/lanova`
 
 ## Ground rules (non-negotiable)

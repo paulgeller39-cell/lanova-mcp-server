@@ -15,4 +15,4 @@ Registry: `com.lanovacrypto/lanova`, title **LanovaCrypto**, version **1.1.0**, 
 
 ### Access & pricing (monthly only, no yearly)
 - Keyless 240 credits/day; free key 1,000/day. Pro $10.99/mo (7-day free trial, card upfront). API Builder $39/mo, Business $149/mo, Scale $299/mo, Enterprise $499/mo. Safe Swap fee 0.50% total.
-- Docs: https://lanovacrypto.com/developers/ · Scanner: https://lanovacrypto.com/scanner/
+- Docs: https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_changelog_docs · Scanner: https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=repo&utm_campaign=mcp_changelog_scanner

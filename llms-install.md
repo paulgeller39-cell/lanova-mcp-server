@@ -2,7 +2,7 @@
 
 Remote endpoint: `https://lanovacrypto.com/mcp`
 Transport: streamable HTTP. Free tier needs no API key and no OAuth. Read-only: no trading, no custody, no wallet keys.
-Official MCP Registry: `com.lanovacrypto/lanova` v1.1.0, title LanovaCrypto. Docs: https://lanovacrypto.com/developers/
+Official MCP Registry: `com.lanovacrypto/lanova` v1.1.0, title LanovaCrypto. Docs: https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_llms_install_docs
 Quotas: 240 credits/day keyless, 1,000/day with a free key. Monthly pricing only.
 
 ## Cline
@@ -66,4 +66,4 @@ Example `tools/call`: `check_coin` with a token address returns PASS / VETOED / 
 
 Glama connector: [https://glama.ai/mcp/connectors/com.lanovacrypto/lanova](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova) (TDQS overall tier A, scored 2026-12-27).
 
-Docs: [https://lanovacrypto.com/developers/](https://lanovacrypto.com/developers/)
+Docs: [lanovacrypto.com/developers](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_llms_install_docs_footer)
