@@ -88,6 +88,17 @@ mint/freeze revoked, real volume, not vertical, real catalyst, and a
 small-size plan you can lose 100% of. Any hard fail = BLOCKED, missing data
 = NOT YET. Never a guarantee, never a made-up probability.
 
+## Breakout Spotter — "this coin right here has all the signs"
+
+`src/breakout.mjs` watches every Scanner400 coin for early signs of a big
+move: volume acceleration (last hour vs average hour), buy pressure, price
+waking up without going vertical, 6h trend building, liquidity + turnover,
+trade-count surge, survival age, safety PASS. Signs stack into tiers
+WATCH -> HEATING -> BREAKOUT_CANDIDATE with a plain-English alert naming the
+signs, risks, and invalidation. Safety first: a VETOED coin pumping is a
+TRAP alert, never a buy alert. Stale feed (>30m) = no alert. Signs score is
+not a probability; every alert gets outcome-labelled so accuracy is earned.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",

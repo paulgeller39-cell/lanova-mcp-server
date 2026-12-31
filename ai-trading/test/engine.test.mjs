@@ -149,3 +149,15 @@ test("new coin: vetoed/vertical/unlocked is BLOCKED, all-green is reviewable sma
   assert.match(good.headline, /not a guarantee/);
   assert.ok(NEW_COIN_LESSON.gates.length >= 9);
 });
+
+import { breakoutSigns, breakoutBoard } from "../src/breakout.mjs";
+test("breakout spotter: signs stack = alert, vetoed pumping = trap, stale = no alert", () => {
+  const hot = breakoutSigns({ ticker:"HOT", safety_gate:"pass", volH1:900000, volume24h:2400000,
+    buyRatioH1:0.72, txnsH1Total:400, chgH1:12, chgH6:45, liquidity:600000, ageHours:72 });
+  assert.equal(hot.tier, "BREAKOUT_CANDIDATE"); assert.match(hot.alert, /all the signs/);
+  const trap = breakoutSigns({ ticker:"RUG", safety_gate:"vetoed", volH1:9e6, volume24h:1e6, chgH1:80 });
+  assert.equal(trap.tier, "TRAP_VETOED"); assert.equal(trap.alert, null);
+  const stale = breakoutBoard({ coins:[{ ticker:"HOT", safety_gate:"pass" }],
+    generatedAt:"2026-12-30T07:25:00Z", now:new Date("2026-12-31T07:10:00Z") });
+  assert.equal(stale.status, "NO_ALERT_STALE_FEED"); assert.equal(stale.alerts.length, 0);
+});

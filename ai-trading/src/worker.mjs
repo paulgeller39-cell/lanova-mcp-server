@@ -11,6 +11,7 @@ import { dayTradingBoard, newsPlan } from "./day-trading.mjs";
 import { lifiQuote, lifiPrepare, lifiStatus } from "./lifi.mjs";
 import { routeQuote, routePrepare } from "./router.mjs";
 import { teachPlan } from "./teach.mjs";
+import { breakoutBoard } from "./breakout.mjs";
 
 const json = (o, s = 200) => new Response(JSON.stringify(o, null, 2),
   { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -44,6 +45,10 @@ export default {
       if (url.pathname.endsWith("/api/route-quote")) return json(await routeQuote(body));
       if (url.pathname.endsWith("/api/route-prepare")) return json(await routePrepare(body));
       if (url.pathname.endsWith("/api/teach")) return json(teachPlan(body.topic || body.question || "", { level: body.level }));
+      if (url.pathname.endsWith("/api/breakout")) {
+        const d = await (await fetch("https://lanovacrypto.com/api/scanner-picks.json")).json();
+        return json(breakoutBoard({ coins: [...(d.picks || []), ...(d.signals || [])], generatedAt: d.generated_at }));
+      }
       return json({ error: "not found" }, 404);
     } catch (e) { return json({ error: String(e.message || e) }, 502); }
   },
