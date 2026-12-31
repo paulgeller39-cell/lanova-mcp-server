@@ -42,6 +42,33 @@ exact-amount approval only, never unlimited · quote expires ~60s, re-quoted at 
 taught from <a href="https://lanovacrypto.com/learn/" style="color:#8fb4ff">Lanova Learn</a> guides with live examples.</small></p>
 <input id="topic" size="36" placeholder="Teach me… RSI, rug pulls, position sizing, bots">
 <button id="teach">Teach me</button><div id="tout"></div></div>
+
+<div class="card"><h2>🤖 Ask Lanova Expert</h2>
+<p><small>Five free AI workers as one team: router · brain · smart lane · memory · voice.
+Answers only from Lanova evidence — numbers validated, probability withheld until earned.</small></p>
+<input id="askq" size="52" placeholder="Ask anything: why was this vetoed? teach me RSI · any breakout signs?">
+<button id="askgo">Ask</button> <button id="askvoice">🎤 Voice</button>
+<div id="askout"></div></div>
+
+<div class="card"><h2>📰 Lanova Daily Briefing</h2><div id="briefing">Loading briefing…</div></div>
+
+<div class="card"><h2>🚨 Breakout Spotter</h2>
+<p><small>“This coin right here has all the signs” — volume exploding, buyers in control,
+price waking up, safety PASS. Vetoed pumping = trap, never a buy alert.</small></p>
+<div id="breakout">Checking signs…</div></div>
+
+<div class="card"><h2>👀 Watchlist + Portfolio check</h2>
+<p><small>Paste chain:address per line. Vetoed holdings get shouted first. Read-only — Lanova never holds funds or keys.</small></p>
+<textarea id="holdings" rows="4" cols="60" placeholder="solana:So11111111111111111111111111111111111111112"></textarea><br>
+<button id="pfgo">Check my coins</button><div id="pfout"></div></div>
+
+<div class="card"><h2>⚖️ Compare two coins</h2>
+<input id="cmpa" size="30" placeholder="Coin A contract"> <input id="cmpb" size="30" placeholder="Coin B contract">
+<button id="cmpgo">Compare</button><div id="cmpout"></div></div>
+
+<div class="card"><h2>🧠 AI team status</h2><div id="aistatus">
+Router Llama 1B · Brain Llama 8B · Smart gpt-oss-120b · Memory BGE-M3 · Voice Whisper —
+10,000 free neurons/day, $0. Budget out = evidence-card answers, never dark.</div></div>
 <div class="card"><h2>Probability, honestly</h2>
 <p id="prob">Calibrating — probability withheld until the labelled-outcome cohort
 clears the gate (n ≥ 400, tight interval). We will not print a made-up %.
@@ -143,4 +170,28 @@ $("teach").onclick=async()=>{ const topic=$("topic").value.trim(); if(!topic)ret
  $("tout").innerHTML=lines.length?("<p>Your Lanova lesson:</p><ul>"+lines.slice(0,3).map(l=>{
    const m=l.match(/https:\/\/[^\s)]+/);return `<li><a href="${m?m[0]:"#"}" style="color:#8fb4ff">${esc(l.replace(/^- /,"").split(": http")[0])}</a></li>`}).join("")+"</ul><small>Plain English first, live Lanova example, the trap, one check question, next lesson.</small>")
   :"<p>No exact Lanova guide matched — start at <a href='https://lanovacrypto.com/learn/' style='color:#8fb4ff'>Lanova Learn</a> and ask a follow-up. It won't invent a lesson.</p>"; };
+
+// --- All-AI panels ---
+const post=async(path,body)=>{const r=await fetch(path,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});if(!r.ok)throw new Error(r.status);return r.json()};
+$("askgo").onclick=async()=>{const q=$("askq").value.trim();if(!q)return;$("askout").textContent="Thinking…";
+ try{const d=await post("api/ask",{question:q});$("askout").innerHTML="<p>"+esc(d.answer)+"</p><small>lane: "+esc(d.lane)+" · via "+esc(d.via)+"</small>"}
+ catch(e){$("askout").innerHTML="<p>AI worker not deployed yet (shadow). Live evidence: <a href='https://lanovacrypto.com/scanner/' style='color:#8fb4ff'>Scanner400</a> · <a href='https://lanovacrypto.com/learn/' style='color:#8fb4ff'>Learn</a></p>"}};
+$("askvoice").onclick=()=>{$("askout").textContent="Voice needs the deployed worker (Whisper). Type for now — same brain."};
+fetch("https://lanovacrypto.com/api/v1/scan/summary").then(r=>r.json()).then(d=>{
+ $("briefing").innerHTML="<p><b>"+d.pass+" PASS · "+d.vetoed+" VETOED · "+d.no_verdict_yet+" NO VERDICT</b> of "+d.scanned+
+ " ("+esc(d.freshness)+", "+esc(d.scanned_at)+")</p><p><small>PASS is not a buy signal. Most new coins get vetoed — that's the shield working.</small></p>"}).catch(()=>{$("briefing").textContent="Scanner unavailable — do not trade blind."});
+post("api/breakout",{}).then(d=>{$("breakout").innerHTML="<p>"+esc(d.headline)+"</p>"+
+ (d.board||[]).map(c=>"<p>"+esc(c.ticker)+" — signs "+c.score+" ("+esc(c.tier)+")<br><small>"+esc((c.signs||[]).join(" · "))+"</small></p>").join("")})
+ .catch(()=>{$("breakout").textContent="Breakout worker shadow-only until deploy; feed must be fresh or no alert fires."});
+$("pfgo").onclick=async()=>{const lines=$("holdings").value.split("\n").map(s=>s.trim()).filter(Boolean);
+ $("pfout").textContent="Checking "+lines.length+" coin(s)…";const rows=[];
+ for(const line of lines){const [chain,address]=line.split(":");try{
+  const r=await fetch("https://lanovacrypto.com/api/v1/check/"+encodeURIComponent(chain)+"/"+encodeURIComponent(address));
+  const d=await r.json();rows.push(chain+" "+address.slice(0,8)+"… — <b>"+esc(d.audited_verdict||d.verdict||"NO VERDICT YET")+"</b>")}
+  catch(e){rows.push(esc(line)+" — NOT CHECKED (unknown is not safe)")}}
+ $("pfout").innerHTML=rows.map(r=>"<p>"+r+"</p>").join("")+"<small>VETOED = review exit. PASS is not a guarantee.</small>"};
+$("cmpgo").onclick=async()=>{const get=async a=>{const r=await fetch("https://lanovacrypto.com/api/v1/check/solana/"+encodeURIComponent(a));return r.json()};
+ try{const [a,b]=await Promise.all([get($("cmpa").value.trim()),get($("cmpb").value.trim())]);
+ $("cmpout").innerHTML="<p>A: <b>"+esc(a.audited_verdict||a.verdict||"NO VERDICT")+"</b> · B: <b>"+esc(b.audited_verdict||b.verdict||"NO VERDICT")+"</b></p><small>Evidence lead is not a buy signal.</small>"}
+ catch(e){$("cmpout").textContent="Compare needs valid contracts — identity is chain + contract, never symbol alone."}};
 </script></body></html>
