@@ -1,0 +1,4 @@
+# Sponsor button = product links (not donations). Monthly pricing only.
+custom:
+  - "https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_sponsor_pricing"
+  - "https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_sponsor_free_key"

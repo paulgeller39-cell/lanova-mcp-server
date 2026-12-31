@@ -1,0 +1,39 @@
+name: Integration help / API-MCP question
+description: Connecting LanovaCrypto to your agent or app, quotas, keys, or pricing — sales and integration questions welcome, not just bugs.
+title: "[integration] "
+labels: ["question"]
+body:
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client / stack
+      options:
+        - Claude Desktop
+        - Claude Code
+        - Cline
+        - Cursor
+        - VS Code
+        - Windsurf
+        - REST API
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: What are you building / trying to do?
+      placeholder: e.g. Agent checks a token by contract address before answering "is this safe?"
+    validations:
+      required: true
+  - type: textarea
+    id: tried
+    attributes:
+      label: What have you tried, and what happened?
+      description: Paste the config (no API keys/secrets) and any error, e.g. rate_limited. Note your tier if you have a key (keyless / free / Pro / Builder+).
+  - type: checkboxes
+    id: honesty
+    attributes:
+      label: Honesty labels
+      options:
+        - label: I understand PASS is not a buy signal, VETOED is not proof of a rug pull, and NO VERDICT YET means missing data — never a pass.
+          required: true
