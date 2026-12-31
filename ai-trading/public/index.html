@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Research &amp; Trading — LanovaCrypto</title>
+<meta name="description" content="Ask AI anything about trading or crypto. It pulls LanovaCrypto Scanner400 evidence, explains why a coin PASSed or was VETOED, shows a calibrated probability only when proved, and sets up a trade for you to sign.">
+<style>body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:24px;max-width:900px;margin-inline:auto}
+.card{background:#141b33;border:1px solid #26315c;border-radius:14px;padding:18px;margin:14px 0}
+input,select,button{padding:11px;border-radius:9px;border:1px solid #33427a;background:#0e1530;color:#fff;font-size:16px}
+button{background:#3b6cff;cursor:pointer;font-weight:700}.veto{color:#ff7a7a}.pass{color:#6fe3a5}.none{color:#ffd166}
+small{color:#9fb0d8}li{margin:4px 0}</style></head><body>
+<h1>🧠 Lanova Expert — AI Research &amp; Trading</h1>
+<p><b>Expert in everything Lanova:</b> Scanner400 · Analyzer · Safety · Trade · Bots · Newsroom · Learn · Fear &amp; Greed · Derivatives · Screener · API/MCP · Pricing.</p>
+<p>Ask anything about trading or crypto. The AI pulls LanovaCrypto evidence first —
+Scanner400 verdict, the named checks behind <b>PASS</b> or <b>VETOED</b>, freshness —
+then sets up the trade <b>for you to sign</b>. Lanova never holds your funds.
+PASS is not a buy signal. NO VERDICT YET means missing data, never a pass.</p>
+<div class="card"><h2>Live Scanner400</h2><div id="scan">Loading live scan…</div></div>
+<div class="card"><h2>Research a coin</h2>
+<select id="chain"><option>solana</option><option>ethereum</option><option>base</option><option>bsc</option></select>
+<input id="addr" size="44" placeholder="Token contract / mint address">
+<input id="amt" type="number" value="100" min="1" style="width:90px" aria-label="Amount USD">
+<button id="go">Pull research + set up trade</button>
+<div id="out"></div></div>
+<div class="card"><h2>Probability, honestly</h2>
+<p id="prob">Calibrating — probability withheld until the labelled-outcome cohort
+clears the gate (n ≥ 400, tight interval). We will not print a made-up %.
+Reasons for and against are shown from real checks today; the % is earned.</p></div>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+fetch("https://lanovacrypto.com/api/v1/scan/summary").then(r=>r.json()).then(d=>{
+ $("scan").innerHTML=`<b>${d.scanned}</b> scanned · <span class="pass">${d.pass} PASS</span> ·
+ <span class="veto">${d.vetoed} VETOED</span> · <span class="none">${d.no_verdict_yet} NO VERDICT YET</span><br>
+ <small>${esc(d.freshness)} · scanned_at ${esc(d.scanned_at)} · Verdict by <a href="https://lanovacrypto.com/" style="color:#8fb4ff">LanovaCrypto</a></small>`;
+}).catch(e=>$("scan").textContent="Live scan unavailable: "+e.message);
+$("go").onclick=async()=>{
+ const chain=$("chain").value, addr=$("addr").value.trim(), amt=+$("amt").value;
+ if(!addr){$("out").textContent="Paste a token address first.";return;}
+ $("out").textContent="Pulling Lanova evidence…";
+ try{
+  const d=await (await fetch(`https://lanovacrypto.com/api/v1/check/${chain}/${encodeURIComponent(addr)}`)).json();
+  const checks=d.checks||[], failed=checks.filter(c=>["FAIL","FLAG"].includes(c.status)),
+        passed=checks.filter(c=>c.status==="PASS"), missing=checks.filter(c=>c.status==="NOT_CHECKED");
+  const v=d.audited_verdict||d.verdict||"NO VERDICT YET";
+  const cls=v==="VETOED"?"veto":v==="PASS"?"pass":"none";
+  const why=v==="VETOED"?failed:v==="PASS"?passed:missing;
+  const setup=v==="VETOED"?`<span class="veto"><b>Trade setup BLOCKED — vetoed coin. No sign button.</b></span>`
+    :v!=="PASS"?`<span class="none"><b>Missing data.</b> Research only — no signing setup until core checks complete.</span>`
+    :`<span class="pass"><b>Ready to quote:</b> $${amt} via ${chain==="solana"?"Jupiter":"LI.FI"}, 0.50% total fee ($${(amt*0.005).toFixed(2)}) itemized before you sign. Unsigned tx only — you sign in your wallet.</span>`;
+  $("out").innerHTML=`<h3 class="${cls}">${esc(d.symbol||"")} ${esc(v)}</h3>
+   <small>${esc(d.freshness)} · scanned_at ${esc(d.scanned_at)}</small>
+   <p><b>Why ${v==="VETOED"?"it was vetoed":v==="PASS"?"it passed":"no verdict yet"}:</b></p>
+   <ul>${why.map(c=>`<li>${esc(c.name)} — ${esc(c.evidence)}</li>`).join("")||"<li>Named evidence not returned — treat as NOT CHECKED.</li>"}</ul>
+   <p><b>For:</b> ${passed.length} checks passed · <b>Against:</b> ${failed.length} failed, ${missing.length} not checked</p>
+   <p>${setup}</p><small>${esc(d.limitations||"")}</small>`;
+ }catch(e){$("out").textContent="Research pull failed: "+e.message;}
+};
+</script></body></html>

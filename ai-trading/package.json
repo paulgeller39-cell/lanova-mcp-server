@@ -1,0 +1,4 @@
+{"name":"lanova-ai-trading","version":"0.1.0","private":true,"type":"module",
+"description":"LanovaCrypto AI Research & Trading: AI pulls Scanner400 evidence, explains PASS/VETOED, calibrated probability, sign-only trade setup.",
+"homepage":"https://lanovacrypto.com/","license":"MIT",
+"scripts":{"test":"node --test"},"engines":{"node":">=20"}}

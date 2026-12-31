@@ -1,0 +1,35 @@
+// Cloudflare Worker API for /ai-trading/ (shadow first: deploy with no
+// production route, verify, then attach lanovacrypto.com/ai-trading/*).
+// POST /api/research   {question}                 -> tool plan + live scan summary
+// POST /api/decision   {chain,address,trade?}     -> verdict why + probability + setup
+// POST /api/trade-setup {..trade, verdict}        -> blocked / ack / ready-to-quote
+// The LLM layer (Workers AI / provider) narrates ONLY over evidence returned
+// here, with source + scanned_at. It never invents a probability or a quote.
+import { decisionCard, researchPlan, buildTradeSetup } from "./engine.mjs";
+import { scanSummary, checkToken } from "./lanova-client.mjs";
+
+const json = (o, s = 200) => new Response(JSON.stringify(o, null, 2),
+  { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+
+export default {
+  async fetch(req, env) {
+    const url = new URL(req.url);
+    if (req.method !== "POST") return json({ ok: true, service: "lanova-ai-trading",
+      endpoints: ["/api/research", "/api/decision", "/api/trade-setup"] });
+    const body = await req.json().catch(() => ({}));
+    try {
+      if (url.pathname.endsWith("/api/research")) {
+        const plan = researchPlan(body.question || "");
+        return json({ plan, scan: await scanSummary(env?.LANOVA_API_KEY) });
+      }
+      if (url.pathname.endsWith("/api/decision")) {
+        const check = await checkToken(body.chain || "solana", body.address, env?.LANOVA_API_KEY);
+        // cohort comes from the labelled-outcome store (D1) once wired; until
+        // then n=0 and probability is honestly withheld.
+        return json(decisionCard({ check, cohort: body.cohort || { n: 0, wins: 0 }, trade: body.trade }));
+      }
+      if (url.pathname.endsWith("/api/trade-setup")) return json(buildTradeSetup(body));
+      return json({ error: "not found" }, 404);
+    } catch (e) { return json({ error: String(e.message || e) }, 502); }
+  },
+};

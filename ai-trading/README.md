@@ -1,0 +1,80 @@
+# LanovaCrypto AI Research & Trading
+
+**An expert in everything Lanova.** Ask AI anything about Lanova, trading, or crypto. It pulls the evidence, tells you why
+a coin PASSed or was VETOED, gives a probability only when it's proved, and
+sets up the trade for _you_ to sign.**
+
+Live data: [lanovacrypto.com](https://lanovacrypto.com/) ·
+Scanner400: [/scanner/](https://lanovacrypto.com/scanner/) ·
+Analyzer: [/analyzer/](https://lanovacrypto.com/analyzer/) ·
+Trade: [/trade/](https://lanovacrypto.com/trade/) ·
+Free API + MCP: [/developers/](https://lanovacrypto.com/developers/)
+
+## Expert in everything Lanova
+
+`src/lanova-knowledge.mjs` is the expert brain: a registry of every Lanova
+surface (Scanner400, Analyzer, Check, Safety, Veto Wall, Trade, Command
+Center, Bot Arena, Newsroom/Stories, Reports, Learn, Answers, Fear & Greed,
+BTC Dominance, Derivatives, Screener, Volatility, Outlook, Pulse, Coins,
+Convert, Gainers, Chart Desk, Compare, Methodology, Track Record,
+Developers/API/MCP, Pricing, Tools/Widgets, Daily, Explore, About) with what
+each knows, its live source to pull before answering, and canonical facts
+(pricing, 0.50% fee, verdict meanings, custody). The AI routes every question
+to the right Lanova surfaces, pulls live, cites Lanova URLs, labels stale
+data STALE, and says NOT CHECKED instead of guessing.
+
+## How it works
+
+1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",
+   anything about trading or crypto.
+2. **AI pulls, it doesn't guess** — Scanner400 verdict + the 14 named safety
+   checks, Analyzer indicators (RSI/MACD/Bollinger/EMA/VWAP/ATR), liquidity,
+   holders, news, Fear & Greed, derivatives funding/OI, screener — each with
+   source and `scanned_at`. Missing data is **NOT CHECKED**, never a pass.
+3. **Decision card** — PASS / VETOED / NO VERDICT YET, *why it passed* or
+   *why it was vetoed* (named checks, named evidence), reasons for and against.
+4. **Probability, honestly** — a % is published only from labelled outcomes
+   (cohort n ≥ 400, Wilson interval tight enough to quote). Until the gate
+   clears it says **"Calibrating — probability withheld"**. No made-up numbers.
+5. **Trade setup, you sign** — live Jupiter (Solana) / LI.FI (EVM + cross-chain)
+   quote, route, price impact, min received, slippage, expiry, and the
+   **0.50% total fee itemized before signing** (Solana: 0.50% Lanova;
+   LI.FI: 0.25% LI.FI + 0.25% Lanova). It builds an *unsigned* transaction.
+   Non-custodial: Lanova never holds funds or keys. **VETOED = setup blocked.**
+   NO VERDICT YET = research only, no signing setup (matches the live /trade/ gate).
+6. **Journal + calibration** — every setup is logged and outcome-labelled
+   (1h / 24h / 7d, after costs) so the probability earns its way onto the page.
+
+PASS is not a buy signal and not a safety guarantee. This is research tooling,
+not financial advice. Pricing: Pro $10.99/month after a 7-day free trial,
+monthly only; API from $39/month. Safe Swap fee 0.50% total.
+
+## Run it
+
+```bash
+npm test                 # engine tests (verdict why, probability gate, fee, blocking)
+npx serve public         # or open public/index.html — pulls the live Lanova API
+```
+
+No dependencies. Node ≥ 20. Keyless API: 240 credits/day/IP; free key
+1,000/day at https://lanovacrypto.com/developers/
+
+## Layout
+
+- `src/engine.mjs` — decision engine: verdict explanation, probability gate,
+  trade-setup builder, research tool planner
+- `src/lanova-client.mjs` — read-only Lanova API client
+- `src/worker.mjs` — Cloudflare Worker API (`/api/research`, `/api/decision`,
+  `/api/trade-setup`); deploy shadow-first, then route `/ai-trading/*`
+- `public/index.html` — working UI against the live API
+- `docs/` — architecture, probability calibration, signing integration, roadmap
+
+## Status
+
+MVP engine + UI + tests, built 2026-12-31. Next: wallet-connect signing
+(Jupiter/LI.FI unsigned tx), D1 journal + outcome labelling, LLM narration
+over returned evidence, deploy to lanovacrypto.com/ai-trading/ (shadow first,
+verify in production). Mirror/real-money automation stays off until strong
+evidence and explicit founder go.
+
+MIT © LanovaCrypto. Verdict by LanovaCrypto — attribution required on free tier.
