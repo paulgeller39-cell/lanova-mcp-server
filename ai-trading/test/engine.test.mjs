@@ -169,3 +169,10 @@ test("AI plan: Workers AI default cheapest, research routes smart, cost sane", (
   assert.ok(costPerAnswer(AI_OPTIONS[0]) < 0.001);
   assert.match(AI_PLAN.recommendation, /Cloudflare Workers AI/);
 });
+
+import { FREE_WORKERS_AI, freeAnswersPerDay } from "../src/ai-provider.mjs";
+test("free Workers AI: 8B gives hundreds of free answers/day, 120B far fewer", () => {
+  assert.ok(freeAnswersPerDay(FREE_WORKERS_AI[0]) >= 250);
+  assert.ok(freeAnswersPerDay(FREE_WORKERS_AI[1]) < 100);
+  assert.ok(FREE_WORKERS_AI.length >= 8);
+});

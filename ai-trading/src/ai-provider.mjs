@@ -47,3 +47,29 @@ export const AI_PLAN = {
     "Never send wallet keys/seeds to any model; user questions only"],
   needsFromPaul: "Nothing to start (Workers AI rides the Cloudflare account). Claude/OpenAI fallback later = one API key via secure card + small prepaid balance.",
 };
+
+// FREE Workers AI lineup (checked 2026-12-31): every Cloudflare account gets
+// 10,000 neurons/day free, shared across models, resets 00:00 UTC. On Workers
+// Free that's a hard cap (upgrade to Paid to go beyond); no card needed.
+export const FREE_NEURONS_PER_DAY = 10000;
+export const FREE_WORKERS_AI = [
+  { model: "@cf/meta/llama-3.1-8b-instruct-fp8-fast", job: "DEFAULT brain — explain/teach/answer",
+    neuronsPerMIn: 4119, neuronsPerMOut: 34868 },
+  { model: "@cf/openai/gpt-oss-120b", job: "SMART brain — deep research/day-trading (use sparingly)",
+    neuronsPerMIn: 31818, neuronsPerMOut: 68182 },
+  { model: "@cf/openai/gpt-oss-20b", job: "Mid brain — research backup", neuronsPerMIn: 18182, neuronsPerMOut: 27273 },
+  { model: "@cf/meta/llama-3.2-3b-instruct", job: "Fast helper — classify/route/short answers",
+    neuronsPerMIn: 4625, neuronsPerMOut: 30475 },
+  { model: "@cf/meta/llama-3.2-1b-instruct", job: "Cheapest — intent routing, tagging", neuronsPerMIn: 2457, neuronsPerMOut: 18252 },
+  { model: "@cf/meta/llama-4-scout-17b-16e-instruct", job: "Vision+chat — chart/screenshot questions", neuronsPerMIn: 24545, neuronsPerMOut: 77273 },
+  { model: "@cf/baai/bge-m3", job: "Embeddings — search Lanova Learn/news by meaning", neuronsPerMIn: 1091, neuronsPerMOut: 0 },
+  { model: "@cf/openai/whisper-large-v3-turbo", job: "Speech-to-text — voice questions", neuronsPerMIn: null, neuronsPerMOut: null },
+  { model: "@cf/black-forest-labs/flux-1-schnell", job: "Images — social post pictures", neuronsPerMIn: null, neuronsPerMOut: null },
+];
+export function freeAnswersPerDay(m, inTokens = 3000, outTokens = 600) {
+  if (m.neuronsPerMIn == null) return null;
+  const per = (inTokens * m.neuronsPerMIn + outTokens * m.neuronsPerMOut) / 1e6;
+  return Math.floor(FREE_NEURONS_PER_DAY / per);
+}
+// Plus free Cloudflare Workers themselves (the runners): cron jobs for the
+// breakout spotter/freezer/alerts, KV/D1/R2 free tiers — already in use.
