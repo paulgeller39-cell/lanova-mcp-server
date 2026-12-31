@@ -110,3 +110,17 @@ test("LI.FI prepare requires terms + wallet before any quote", async () => {
   assert.equal((await lifiPrepare({})).status, "TERMS_REQUIRED");
   assert.equal((await lifiPrepare({ terms:true })).status, "WALLET_REQUIRED");
 });
+
+import { pickRail, validateJupiterQuoteCard, RAIL_COMPARISON } from "../src/router.mjs";
+test("router picks Jupiter for Solana, LI.FI for EVM, neither otherwise", () => {
+  assert.equal(pickRail("solana").rail, "jupiter");
+  assert.equal(pickRail("base").rail, "lifi");
+  assert.equal(pickRail("bitcoin").rail, null);
+  assert.equal(RAIL_COMPARISON.length, 2);
+});
+test("Jupiter quote card requires Lanova 0.50% itemized", () => {
+  const good = validateJupiterQuoteCard({ ok:true, provider:"Jupiter (Solana)", signable:false,
+    route:["Manifest"], sell:{symbol:"USDC",amount:100}, get:{symbol:"SOL",min_raw:"123"},
+    price_impact_pct:0, fees:[{name:"Lanova fee (0.50%)",amount_usd:0.5}] });
+  assert.equal(good.ok, true);
+});

@@ -57,6 +57,18 @@ tracking. Cross-chain and sell-side/exits are not wired yet and are labelled
 as such. Verified live 2026-12-31: $100 USDC -> ETH via 1inch, fees
 $0.2499 + $0.2499 + gas, min received shown, price impact NOT CHECKED.
 
+## LI.FI or Jupiter? Both — auto-routed by chain
+
+| Rail | Chains | Fee (0.50% total either way) | Why |
+|---|---|---|---|
+| Jupiter | Solana | 0.50% all Lanova (platformFeeBps=50) | Best Solana routing, price impact shown, simulation-gated unsigned tx |
+| LI.FI | EVM (ethereum/base/arbitrum/polygon/bsc/avalanche/optimism/linea/scroll/mantle) | 0.25% Lanova + 0.25% LI.FI | Aggregates EVM routes, exact approvals, status tracking |
+
+`src/router.mjs` picks the rail from the coin's chain; the user never chooses.
+Verified live 2026-12-31: $100 USDC -> SOL via Jupiter/BisonFi ($99.48 out,
+$0.50 Lanova fee) and $100 USDC -> ETH via LI.FI/1inch ($99.40 out).
+Cross-chain/sell-side not wired yet — labelled, never promised.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",
