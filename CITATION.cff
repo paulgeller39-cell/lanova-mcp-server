@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use LanovaCrypto verdicts in research, an app, or an AI agent, please cite it as below and link https://lanovacrypto.com/ — verdicts are PASS / VETOED with named reasons / NO VERDICT YET; PASS is not a buy signal and missing data is never a pass."
+title: "LanovaCrypto MCP Server — crypto safety scanner for AI agents"
+abstract: "Free, read-only MCP server and API for crypto token safety: 400-coin scans graded PASS, VETOED with named reasons, or NO VERDICT YET, with per-check evidence, freshness labels, and a published Analyzer accuracy scoreboard (losses first). Endpoint https://lanovacrypto.com/mcp (streamable-http, no auth, 8 read-only tools; keyless 240 credits/day, free key 1,000/day). PASS is not safe and not a buy signal; NO VERDICT YET / NOT CHECKED means missing data, never a pass; VETOED is not proof of a rug pull. Research data only, not financial advice."
+authors:
+  - family-names: Geller
+    given-names: Paul
+    affiliation: LanovaCrypto
+version: "1.1.0"
+license: MIT
+repository-code: "https://github.com/paulgeller39-cell/lanova-mcp-server"
+url: "https://lanovacrypto.com/developers/"
+keywords:
+  - cryptocurrency
+  - token-safety
+  - rug-pull
+  - crypto-scanner
+  - mcp
+  - mcp-server
+  - model-context-protocol
+  - ai-agents
+  - crypto-api
