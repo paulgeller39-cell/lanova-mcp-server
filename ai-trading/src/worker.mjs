@@ -12,6 +12,8 @@ import { lifiQuote, lifiPrepare, lifiStatus } from "./lifi.mjs";
 import { routeQuote, routePrepare } from "./router.mjs";
 import { teachPlan } from "./teach.mjs";
 import { breakoutBoard } from "./breakout.mjs";
+import { askLanova, transcribe, NeuronBudget } from "./orchestrator.mjs";
+const budget = new NeuronBudget(); // KV-backed in production
 
 const json = (o, s = 200) => new Response(JSON.stringify(o, null, 2),
   { status: s, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -49,6 +51,17 @@ export default {
         const d = await (await fetch("https://lanovacrypto.com/api/scanner-picks.json")).json();
         return json(breakoutBoard({ coins: [...(d.picks || []), ...(d.signals || [])], generatedAt: d.generated_at }));
       }
+      if (url.pathname.endsWith("/api/ask")) {
+        const scan = await scanSummary(env?.LANOVA_API_KEY).catch(() => null);
+        return json(await askLanova(env?.AI, budget, { question: body.question || "",
+          pro: !!body.pro, evidence: { scan, stamp: scan?.scanned_at,
+            card: scan ? `Scanner400: ${scan.pass} PASS, ${scan.vetoed} VETOED, ${scan.no_verdict_yet} NO VERDICT of ${scan.scanned} (${scan.freshness}, ${scan.scanned_at}). PASS is not a buy signal.` : "Scan unavailable." } }));
+      }
+      if (url.pathname.endsWith("/api/voice")) {
+        const audio = await req.arrayBuffer().catch(() => null);
+        return json(audio ? await transcribe(env?.AI, budget, audio) : { text: null });
+      }
+      if (url.pathname.endsWith("/api/ai-status")) return json({ budget: budget.status(), cost: "$0 free tier" });
       return json({ error: "not found" }, 404);
     } catch (e) { return json({ error: String(e.message || e) }, 502); }
   },

@@ -117,6 +117,16 @@ lane (2,500, ~18 deep answers/day), BGE-M3 embeddings (500), Whisper voice
 (500). Engine/gates/alerts cost 0 neurons and keep answering from evidence
 cards if the AI budget runs out. See `LANOVA_AI_STACK` in src/ai-provider.mjs.
 
+## Five workers, one team (orchestrator)
+
+`src/orchestrator.mjs` + `wrangler.toml` ([ai] binding, shadow, no prod route):
+voice Whisper -> router Llama 1B (keywords first, 0 neurons) -> memory BGE-M3
+(keyword fallback over 32 Lanova surfaces) -> engine evidence (0 neurons) ->
+brain Llama 8B / smart gpt-oss-120b narrates evidence only -> number
+validator rejects invented figures. Neuron budget per slot + answer cache;
+budget out = evidence-card answers, section never dark, $0. Endpoints:
+POST /api/ask, /api/voice, /api/ai-status.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",

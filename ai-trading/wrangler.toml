@@ -1,0 +1,18 @@
+# Lanova Expert AI section — shadow first, NO production route until Paul says go live.
+name = "lanova-ai-trading"
+main = "src/worker.mjs"
+compatibility_date = "2026-12-31"
+workers_dev = true
+
+# Free Workers AI: router 1B + brain 8B + smart gpt-oss-120b + BGE-M3 + Whisper
+# share 10,000 free neurons/day. $0, no card.
+[ai]
+binding = "AI"
+
+# Uncomment at deploy: KV for neuron budget + answer cache across isolates.
+# [[kv_namespaces]]
+# binding = "AI_STATE"
+# id = "<create: wrangler kv namespace create AI_STATE>"
+
+# Production route (attach ONLY on Paul's go-live):
+# routes = [{ pattern = "lanovacrypto.com/ai-trading/*", zone_name = "lanovacrypto.com" }]

@@ -183,3 +183,24 @@ test("Lanova AI stack: five free workers, budget sums to 10,000 neurons", () => 
   assert.equal(LANOVA_AI_STACK.reduce((s, w) => s + w.budgetNeurons, 0), 10000);
   assert.ok(STACK_RULES.some(r => r.includes("$0")));
 });
+
+import { askLanova, NeuronBudget, validateNumbers, routeDeterministic } from "../src/orchestrator.mjs";
+test("five workers together: route+memory+brain, validator, budget fallback", async () => {
+  assert.equal(routeDeterministic("teach me when a new coin is a good buy").lane, "teach");
+  assert.equal(routeDeterministic("this coin has all the signs breakout").lane, "breakout");
+  const calls = [];
+  const mockAI = { run: async (model) => { calls.push(model);
+    return { response: "Scanner shows 33 PASS. PASS is not a buy signal." }; } };
+  const budget = new NeuronBudget();
+  const r = await askLanova(mockAI, budget, { question: "how many coins pass the scanner?",
+    evidence: { stamp: "t1", card: "33 PASS", scan: { pass: 33 } } });
+  assert.match(r.answer, /33 PASS/); assert.equal(r.validated, true);
+  assert.ok(calls.some(m => m.includes("llama-3.1-8b"))); // brain used
+  const r2 = await askLanova(mockAI, budget, { question: "how many coins pass the scanner?",
+    evidence: { stamp: "t1", card: "33 PASS", scan: { pass: 33 } } });
+  assert.equal(r2.cached, true); assert.equal(r2.neurons, 0); // cache saves neurons
+  assert.equal(validateNumbers("It will 10x to $999999", "price 12").ok, false); // invented caught
+  const broke = new NeuronBudget(); broke.spent.brain = 6000;
+  const r3 = await askLanova(mockAI, broke, { question: "explain pass", evidence: { card: "CARD" } });
+  assert.equal(r3.budgetOut, true); assert.equal(r3.answer, "CARD"); // never goes dark
+});
