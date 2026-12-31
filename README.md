@@ -78,7 +78,7 @@ Then ask: *"Use LanovaCrypto scan_summary — how many of the 400 passed, and ho
 | `check_coin` | Safety verdict for a coin by symbol/name (tickers collide — verify contract) |
 | `analyzer_scoreboard` | Published Analyzer accuracy scoreboard, losses first |
 | `scan_summary` | Latest 400-coin scan summary: PASS / VETOED / NO VERDICT YET counts |
-| `check_token` | Token safety check by chain + contract/mint address (16 per-check rows) |
+| `check_token` | Token safety check by chain + contract/mint address (14 named checks; extra rows are supporting evidence, not extra checks) |
 | `safety_report` | Full safety report with per-check evidence |
 | `batch_check` | Batch-check a list of tokens |
 | `route_check` | Read-only swap-route check with verdict (no execution) |
@@ -103,7 +103,7 @@ Then ask: *"Use LanovaCrypto scan_summary — how many of the 400 passed, and ho
 | Scale | $299/mo | 200,000 |
 | Enterprise | $499/mo | 500,000 |
 
-Safe Swap fee: 0.50% total. [Get a free key](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_pricing_free_key) · [Full pricing](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_pricing)
+Pro trial: card required upfront, auto-charge on day 8 unless cancelled in Whop. Safe Swap fee: 0.50% total, itemized before you sign. [Get a free key](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_pricing_free_key) · [Full pricing](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_pricing)
 
 Same data over REST: [API docs](https://lanovacrypto.com/api/v1/docs) · [OpenAPI](https://lanovacrypto.com/api/v1/openapi.json)
 
