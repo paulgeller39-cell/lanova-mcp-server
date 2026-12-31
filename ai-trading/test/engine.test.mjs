@@ -124,3 +124,13 @@ test("Jupiter quote card requires Lanova 0.50% itemized", () => {
     price_impact_pct:0, fees:[{name:"Lanova fee (0.50%)",amount_usd:0.5}] });
   assert.equal(good.ok, true);
 });
+
+import { teachPlan, findLesson, PATHS } from "../src/teach.mjs";
+test("teach mode finds Lanova lessons and next step", () => {
+  assert.equal(findLesson("teach me RSI").slug, "rsi-in-crypto");
+  assert.equal(findLesson("how to spot a rug pull").slug, "how-to-spot-a-rug-pull");
+  const p = teachPlan("position sizing");
+  assert.equal(p.lesson.slug, "position-sizing-101"); assert.ok(p.nextLesson);
+  assert.ok(Object.keys(PATHS).length >= 5);
+  assert.match(teachPlan("quantum basket weaving").lesson.note, /never invent/);
+});

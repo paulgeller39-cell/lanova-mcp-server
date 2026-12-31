@@ -37,6 +37,11 @@ exact-amount approval only, never unlimited · quote expires ~60s, re-quoted at 
 <button id="lconnect">Connect EVM wallet</button>
 <button id="lsign" disabled>Review + sign in my wallet</button>
 <div id="lstatus"></div></div>
+<div class="card"><h2>Teach me anything</h2>
+<p><small>Start Here · Stay Safe · Trade Smarter · Bots &amp; Proof · Builder —
+taught from <a href="https://lanovacrypto.com/learn/" style="color:#8fb4ff">Lanova Learn</a> guides with live examples.</small></p>
+<input id="topic" size="36" placeholder="Teach me… RSI, rug pulls, position sizing, bots">
+<button id="teach">Teach me</button><div id="tout"></div></div>
 <div class="card"><h2>Probability, honestly</h2>
 <p id="prob">Calibrating — probability withheld until the labelled-outcome cohort
 clears the gate (n ≥ 400, tight interval). We will not print a made-up %.
@@ -131,4 +136,11 @@ $("lsign").onclick=async()=>{ $("lstatus").textContent="Re-gating + re-quoting L
   const st=await (await fetch("https://lanovacrypto.com/api/trade/lifi/status?txHash="+hash)).json();
   $("lstatus").innerHTML+=" "+esc(st.status||st.substatus||"pending");
  }catch(e){$("lstatus").textContent="Stopped: "+e.message;} };
+$("teach").onclick=async()=>{ const topic=$("topic").value.trim(); if(!topic)return;
+ const md=await (await fetch("https://lanovacrypto.com/learn.md")).text();
+ const words=topic.toLowerCase().split(/[^a-z0-9]+/).filter(w=>w.length>2);
+ const lines=md.split("\n").filter(l=>l.includes("/learn/")&&words.some(w=>l.toLowerCase().includes(w)));
+ $("tout").innerHTML=lines.length?("<p>Your Lanova lesson:</p><ul>"+lines.slice(0,3).map(l=>{
+   const m=l.match(/https:\/\/[^\s)]+/);return `<li><a href="${m?m[0]:"#"}" style="color:#8fb4ff">${esc(l.replace(/^- /,"").split(": http")[0])}</a></li>`}).join("")+"</ul><small>Plain English first, live Lanova example, the trap, one check question, next lesson.</small>")
+  :"<p>No exact Lanova guide matched — start at <a href='https://lanovacrypto.com/learn/' style='color:#8fb4ff'>Lanova Learn</a> and ask a follow-up. It won't invent a lesson.</p>"; };
 </script></body></html>

@@ -69,6 +69,15 @@ Verified live 2026-12-31: $100 USDC -> SOL via Jupiter/BisonFi ($99.48 out,
 $0.50 Lanova fee) and $100 USDC -> ETH via LI.FI/1inch ($99.40 out).
 Cross-chain/sell-side not wired yet — labelled, never promised.
 
+## Teach me anything (Lanova Learn)
+
+Anything you want to learn from Lanova, the AI teaches it: 5 paths (Start
+Here, Stay Safe, Trade Smarter, Bots & Proof, Builder) over Lanova's real
+Learn guides. Plain-English answer first, the Lanova way with guide cited,
+a live Lanova example with timestamp, the trap to avoid, one check question,
+then the next lesson. Beginner/trader/builder levels. No matched guide =
+it says so and starts you at Learn — it never invents a lesson.
+
 ## How it works
 
 1. **You ask** — "Should I buy this?", "Why was it vetoed?", "What's the setup?",
