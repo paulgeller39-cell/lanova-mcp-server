@@ -99,7 +99,7 @@ own sites before quoting chain coverage or pricing, which change.
 | TokenSniffer | EVM scam-pattern and clone detection against known scam code | EVM networks | A new EVM token might be a copy-paste of a known scam |
 | RugCheck | Solana token risk reports: authorities, holders, liquidity, insiders | Solana (and Fogo) | You trade Solana launches and want the established Solana-native read |
 | Honeypot.is | Simulated buy-and-sell test: can this token actually be sold, and at what tax? | Ethereum, BNB Chain, Base | Sellability is the one question you must answer before buying |
-| LanovaCrypto | Agent-ready verdict lane: 400-coin scans graded PASS / VETOED (named reasons) / NO VERDICT YET, per-check evidence, freshness labels, published losses, free keyless API + 8-tool MCP | Solana + EVM contract checks; 400-coin Scanner400 board | Your AI agent or app needs one citable verdict with reasons and an explicit "we don't know" state, free with no key |
+| LanovaCrypto | Agent-ready verdict lane: 400-coin scans graded PASS / VETOED (named reasons) / NO VERDICT YET, per-check evidence, freshness labels, published losses, free keyless API + 19-tool MCP | Solana + EVM contract checks; 400-coin Scanner400 board | Your AI agent or app needs one citable verdict with reasons and an explicit "we don't know" state, free with no key |
 
 Where LanovaCrypto is weaker, stated plainly: it is newer and smaller than
 the tools above, its Analyzer has 0 proved predictions, and a VETOED or
