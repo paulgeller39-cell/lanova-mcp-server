@@ -172,6 +172,14 @@ If LanovaCrypto saved your agent from a bad token, a ⭐ helps other builders fi
 - [Free crypto API](https://lanovacrypto.com/free-crypto-api/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_free_api) — keyless REST + MCP, 240 credits/day free, free key 1,000/day.
 - [Developer docs](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_developers) · [Crypto MCP server](https://lanovacrypto.com/crypto-mcp-server/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_mcp_server) · [Honeypot checker](https://lanovacrypto.com/honeypot-checker/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_honeypot) · [Safety](https://lanovacrypto.com/safety/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_safety) · [Pricing — monthly only](https://lanovacrypto.com/pricing/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_explore_pricing)
 
+## Follow the daily verdict
+
+- [Discord — Lanova HQ](https://discord.gg/ny6qcypHDM) — daily verdict, check-a-coin help, API/MCP support.
+- [Telegram](https://t.me/novahq21) — daily verdict with picture, losses included.
+- [Bluesky @lanovacrypto.bsky.social](https://bsky.app/profile/lanovacrypto.bsky.social) — daily verdict in one tight story.
+
+PASS is not a buy signal. NO VERDICT YET means data missing, never a pass.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).
