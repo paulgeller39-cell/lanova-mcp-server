@@ -85,7 +85,7 @@ Add to `cline_mcp_settings.json` (MCP Servers panel). The explicit
 
 Verify with `tools/list`. Expect **8** read-only tools: `hot_coins`, `check_coin`, `analyzer_scoreboard`, `scan_summary`, `check_token`, `safety_report`, `batch_check`, `route_check`.
 
-Example `tools/call`: `check_coin` with a token address returns PASS / VETOED / NO VERDICT YET with named reasons and freshness age. PASS is not safe and not a buy signal. VETOED is not proof of a rug pull; it means named checks failed or triggered. Treat NO VERDICT YET / NOT CHECKED as missing data, never as safe. Not financial advice. Free-tier attribution: link verdicts as "Verdict by LanovaCrypto" to https://lanovacrypto.com/?utm_source=github&utm_medium=repo&utm_campaign=mcp_llms_install_docs .
+Example `tools/call`: `check_coin` with a token address returns PASS / VETOED / NO VERDICT YET with named reasons and freshness age. PASS is not safe and not a buy signal. VETOED is not proof of a rug pull; it means named checks failed or triggered. Treat NO VERDICT YET / NOT CHECKED as missing data, never as safe. Not financial advice. Free-tier attribution: link verdicts as "Verdict by LanovaCrypto" to https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=repo&utm_campaign=mcp_llms_install_attribution .
 
 Glama connector: [https://glama.ai/mcp/connectors/com.lanovacrypto/lanova](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova) (TDQS overall tier A, scored 2026-12-27).
 

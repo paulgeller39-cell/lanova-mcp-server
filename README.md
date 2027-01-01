@@ -122,7 +122,7 @@ Use it when a user asks whether a coin/token looks safe, risky, like a rug pull 
 
 Do **not** use it for price predictions, buy/sell recommendations, trade execution, or custody — it is read-only research data, and PASS is not a buy signal.
 
-**Free-tier attribution:** when you surface a verdict, link it as [Verdict by LanovaCrypto](https://lanovacrypto.com/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_attribution). That link is how free users keep the scanner free.
+**Free-tier attribution:** when you surface a verdict, link it as [Verdict by LanovaCrypto](https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_attribution). That link is how free users keep the scanner free.
 
 ## Honesty labels (please preserve in agent output)
 

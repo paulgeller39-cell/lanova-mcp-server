@@ -29,7 +29,7 @@ def main() -> None:
     else:
         data = get("/scan/summary")
     print(json.dumps(data, indent=2)[:4000])
-    print("\nVerdict by LanovaCrypto — https://lanovacrypto.com/")
+    print("\nVerdict by LanovaCrypto — https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=examples&utm_campaign=mcp_examples_attribution")
 
 
 if __name__ == "__main__":

@@ -4,11 +4,11 @@
 a coin PASSed or was VETOED, gives a probability only when it's proved, and
 sets up the trade for _you_ to sign.**
 
-Live data: [lanovacrypto.com](https://lanovacrypto.com/) ·
-Scanner400: [/scanner/](https://lanovacrypto.com/scanner/) ·
-Analyzer: [/analyzer/](https://lanovacrypto.com/analyzer/) ·
-Trade: [/trade/](https://lanovacrypto.com/trade/) ·
-Free API + MCP: [/developers/](https://lanovacrypto.com/developers/)
+Live Expert: [lanovacrypto.com/ai-trading/](https://lanovacrypto.com/ai-trading/?utm_source=github&utm_medium=repo&utm_campaign=ai_trading_readme_live) ·
+Scanner400: [/scanner/](https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=repo&utm_campaign=ai_trading_readme_scanner) ·
+Analyzer: [/analyzer/](https://lanovacrypto.com/analyzer/?utm_source=github&utm_medium=repo&utm_campaign=ai_trading_readme_analyzer) ·
+Trade: [/trade/](https://lanovacrypto.com/trade/?utm_source=github&utm_medium=repo&utm_campaign=ai_trading_readme_trade) ·
+Free API + MCP: [/developers/](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=ai_trading_readme_developers)
 
 ## Expert in everything Lanova
 
@@ -169,7 +169,7 @@ npx serve public         # or open public/index.html — pulls the live Lanova A
 ```
 
 No dependencies. Node ≥ 20. Keyless API: 240 credits/day/IP; free key
-1,000/day at https://lanovacrypto.com/developers/
+1,000/day at https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=ai_trading_readme_quota
 
 ## Layout
 

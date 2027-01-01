@@ -137,7 +137,7 @@ lock/burn) were actually verified. Missing data never counts as safe.
 check, developers, fear-greed, analyzer — markdown mirrors listed in
 https://lanovacrypto.com/llms.txt), plus the verdict, its named reasons,
 and its freshness. Attribution: "Verdict by LanovaCrypto" with a link to
-https://lanovacrypto.com/
+https://lanovacrypto.com/scanner/
 
 **Pricing?** Monthly only, no yearly. Pro $10.99/mo after a 7-day free
 trial (card upfront, auto-charge day 8 unless cancelled). API $39/$149/

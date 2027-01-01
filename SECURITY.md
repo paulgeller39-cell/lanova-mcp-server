@@ -6,7 +6,7 @@ LanovaCrypto's MCP server (`https://lanovacrypto.com/mcp`) is read-only: it cann
 
 - Preferred: use GitHub's private vulnerability reporting for this repository (Security tab → Report a vulnerability), if enabled.
 - Otherwise, open a GitHub issue with only a high-level description — **do not post secrets, API keys, exploit details against live systems, or other users' data in a public issue** — and ask for a private channel.
-- Product/docs contact surface: https://lanovacrypto.com/developers/
+- Product/docs contact surface: https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_security_docs
 
 Please include: affected surface (MCP tool, REST endpoint, or this repo), reproduction steps that do not harm other users, and impact. Do not test against other users' keys or accounts.
 

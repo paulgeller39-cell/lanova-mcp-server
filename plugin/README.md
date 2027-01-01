@@ -11,6 +11,6 @@ data: they cannot trade, transfer funds, or touch a wallet.
 
 Network endpoints called: `https://lanovacrypto.com/mcp` only.
 Credentials needed: none. Optional API key for higher volume
-(monthly-only paid tiers at https://lanovacrypto.com/developers/).
+(monthly-only paid tiers at https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_plugin_readme_docs).
 
 License: MIT. Research data, not financial advice.

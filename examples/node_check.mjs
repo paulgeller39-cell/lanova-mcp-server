@@ -16,4 +16,4 @@ const res = await fetch(BASE + path, { headers: { Accept: "application/json", "U
 if (!res.ok) throw new Error(`LanovaCrypto API ${res.status}`);
 const data = await res.json();
 console.log(JSON.stringify(data, null, 2).slice(0, 4000));
-console.log("\nVerdict by LanovaCrypto — https://lanovacrypto.com/");
+console.log("\nVerdict by LanovaCrypto — https://lanovacrypto.com/scanner/?utm_source=github&utm_medium=examples&utm_campaign=mcp_examples_attribution");
