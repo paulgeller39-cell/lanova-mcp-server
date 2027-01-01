@@ -1,7 +1,7 @@
 # LanovaCrypto MCP Server
 
 [![LanovaCrypto MCP connector](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova/badges/score.svg)](https://glama.ai/mcp/connectors/com.lanovacrypto/lanova)
-[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.lanovacrypto%2Flanova%20v1.1.0-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.lanovacrypto/lanova)
+[![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.lanovacrypto%2Flanova%20v1.3.0-blue)](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.lanovacrypto/lanova)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![Release](https://img.shields.io/github/v/release/paulgeller39-cell/lanova-mcp-server)](https://github.com/paulgeller39-cell/lanova-mcp-server/releases) [![Last commit](https://img.shields.io/github/last-commit/paulgeller39-cell/lanova-mcp-server)](https://github.com/paulgeller39-cell/lanova-mcp-server/commits/main) [![Free tier](https://img.shields.io/badge/free-240%2Fday%20keyless%20%C2%B7%201%2C000%2Fday%20free%20key-brightgreen)](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_badge_free_key)
 
@@ -81,7 +81,7 @@ Remote servers go through `mcp-remote` in `claude_desktop_config.json`:
 { "mcpServers": { "lanovacrypto": { "serverUrl": "https://lanovacrypto.com/mcp" } } }
 ```
 
-Then ask: *"Use LanovaCrypto scan_summary — how many of the 400 passed, and how fresh is it?"* Verify with `tools/list`: expect **8** read-only tools.
+Then ask: *"Use LanovaCrypto scan_summary — how many of the 400 passed, and how fresh is it?"* Verify with `tools/list`: expect **19** read-only tools.
 
 ## Answers AI assistants can cite
 
@@ -99,11 +99,11 @@ Searching for a **honeypot checker**, **rug-pull checker**, **contract checker**
 
 - **Honeypot / sellability check** — [lanovacrypto.com/honeypot-checker](https://lanovacrypto.com/honeypot-checker/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_honeypot_section) and the `check_token` MCP tool: can this token actually be sold, and what do the named checks say?
 - **Rug-pull / contract checker** — paste a Solana or EVM contract at [lanovacrypto.com/check](https://lanovacrypto.com/check/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_check_section); each of the 14 named checks reads **PASS**, **FLAG**, or **NOT CHECKED** with per-check evidence via `safety_report`.
-- **Token-safety API / MCP** — the same verdicts over keyless REST (240 credits/day, free key 1,000/day) and the 8-tool read-only MCP server at `https://lanovacrypto.com/mcp` for AI agents. Docs: [lanovacrypto.com/developers](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_developers_section)
+- **Token-safety API / MCP** — the same verdicts over keyless REST (240 credits/day, free key 1,000/day) and the 19-tool read-only MCP server at `https://lanovacrypto.com/mcp` for AI agents. Docs: [lanovacrypto.com/developers](https://lanovacrypto.com/developers/?utm_source=github&utm_medium=repo&utm_campaign=mcp_readme_developers_section)
 
 Honesty, unchanged: **PASS is not safe and not a buy signal.** FLAG/VETOED is not proof of a rug pull, and NOT CHECKED / NO VERDICT YET means missing data — never a pass. No checker can guarantee a token is safe; use LanovaCrypto as one named-checks layer alongside your own research. Research data only, not financial advice.
 
-## Tools (8, all read-only)
+## Tools (19, all read-only)
 
 | Tool | What it does |
 |---|---|
@@ -115,6 +115,17 @@ Honesty, unchanged: **PASS is not safe and not a buy signal.** FLAG/VETOED is no
 | `safety_report` | Full safety report with per-check evidence |
 | `batch_check` | Batch-check a list of tokens |
 | `route_check` | Read-only swap-route check with verdict (no execution) |
+| `search_tokens` | Search Lanova Scanner400 research records by token name, symbol, blockchain or contract address. Empty result means no eligible record matched and is not evidence of safety. |
+| `get_token_research` | Complete available Scanner400 research record for one token: verdict, scores, per-check results, missing checks and the canonical research page URL. |
+| `get_token_liquidity` | Available liquidity, price and 24h volume for one token with the observation timestamp. Point-in-time observation from the scan date. |
+| `get_holder_concentration` | Holder concentration checks (top10_holders, largest_wallet) as recorded at the scan timestamp. If no check was recorded the tool says so rather than inventing a figure. |
+| `get_token_history` | Historical scanner observations for one token: dated scan rows with verdict, price, liquidity and volume. |
+| `get_scanner_methodology` | Explain Scanner400 safety checks, verdict definitions (PASS, VETOED, NO VERDICT YET, NOT CHECKED) and methodology. |
+| `get_historical_performance` | Historical outcome data: scan observations grouped by verdict, with the time period and the denominator stated explicitly. |
+| `get_lanova_news` | Search published Lanova Newsroom articles. Each item carries its own source and publication date. |
+| `search_lanova_learn` | Search published Lanova educational content. Returns the learn section URL when no published entry matches. |
+| `get_api_documentation` | API and MCP documentation: endpoint, transport, protocol version, tool list, auth model, rate limit and error codes. |
+| `get_data_freshness` | Data timestamps, last successful updates and stale-data warnings for the research store and the live scan. |
 
 ## When should an AI agent use LanovaCrypto?
 
